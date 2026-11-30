@@ -55,6 +55,10 @@
   .td-modal-del{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0 16px; padding:10px 12px; background:#fff4f1; border-radius:12px; font-size:.85rem; color:#6b6b76; }
   .td-modal-del span{ flex:1; min-width:180px; }
   .td-fix{ display:block; margin-top:3px; font-size:.7rem; font-weight:700; color:#6b6b76; white-space:nowrap; }
+  .td-teacher-mode{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .td-teacher-mode button{ padding:10px 18px; border-radius:999px; border:2px solid #b5462f; background:#fff; color:#b5462f; font:inherit; font-weight:800; cursor:pointer; }
+  .td-teacher-mode button.on{ background:#b5462f; color:#fff; }
+  .td-teacher-mode span{ font-size:.88rem; color:var(--ink-soft); }
   .td-legend{ display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; color:var(--ink-soft); margin-top:12px; }
   .td-legend span{ display:inline-flex; align-items:center; gap:6px; }
   .td-legend i{ width:12px; height:12px; border-radius:50%; display:inline-block; }
@@ -93,6 +97,10 @@
         <span class="eyebrow" style="border-color: var(--page-color);">Teacher Dashboard</span>
         <h1>Kết quả học sinh</h1>
         <p>Chọn khối để xem kết quả. Bảng tự cập nhật khi có Unit mới.</p>
+        <div class="td-teacher-mode">
+          <button type="button" id="td-teacher-mode-btn"></button>
+          <span id="td-teacher-mode-note"></span>
+        </div>
       </div>
     </section>
 
@@ -141,11 +149,34 @@
     </div>
   </div>
 
-<script src="vocabulary.js?v=20261110a"></script>
-<script src="vocabulary-g7.js?v=9"></script>
-<script src="vocabulary-g4.js?v=8"></script>
-<script src="vocabulary-g6.js?v=16"></script>
+<script src="vocabulary.js?v=20261130"></script>
+<script src="vocabulary-g7.js?v=10"></script>
+<script src="vocabulary-g4.js?v=18"></script>
+<script src="vocabulary-g6.js?v=17"></script>
 <script type="module" src="results-service.js?v=4"></script>
 <script src="teacher-dashboard.js?v=9"></script>
+<script>
+// Teacher mode: same localStorage key as student-gate.js. While it is on, this device opens every
+// section of every lesson without locks and saves nothing to the Dashboard.
+(function () {
+  const KEY = "eq_teacher_mode";
+  const btn = document.getElementById("td-teacher-mode-btn");
+  const note = document.getElementById("td-teacher-mode-note");
+  const isOn = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  function render() {
+    const on = isOn();
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "👩‍🏫 Chế độ giáo viên: ĐANG BẬT — bấm để tắt" : "👩‍🏫 Bật chế độ giáo viên";
+    note.textContent = on
+      ? "Máy này mở được hết các phần của mọi bài, không hỏi tên, không lưu kết quả. Nhớ tắt trước khi đưa máy cho học sinh."
+      : "Bật để xem hết bài trên máy này mà không phải làm xong từng phần.";
+  }
+  btn.addEventListener("click", () => {
+    try { isOn() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, "1"); } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
 </body>
 </html>

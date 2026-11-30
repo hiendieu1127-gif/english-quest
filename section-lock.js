@@ -54,6 +54,11 @@
   document.head.appendChild(style);
 
   function init() {
+    // Teacher mode (student-gate.js): every section is open, nothing is locked or saved.
+    if (window.EQStudent && window.EQStudent.isTeacher && window.EQStudent.isTeacher()) {
+      window.EQSectionLock = { markDone() {}, isUnlocked: () => true, isReviewing: () => false };
+      return;
+    }
     // Tabs the page hid (e.g. a Review section with no questions for this unit) are not part of the order.
     const tabs = Array.from(document.querySelectorAll(TAB_SELECTOR)).filter(t => t.style.display !== "none");
     const order = [...new Set(tabs.map(t => t.dataset.target))].filter(id => document.getElementById(id));

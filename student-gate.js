@@ -7,6 +7,16 @@
 // ============================================================
 (function () {
   const KEY = "eq_student_name";
+  // Teacher mode (turned on/off from the Teacher Dashboard, remembered on this device):
+  // every section / stage is open, no name is asked and nothing is saved to the Dashboard.
+  const TEACHER_KEY = "eq_teacher_mode";
+
+  function isTeacher() {
+    try { return localStorage.getItem(TEACHER_KEY) === "1"; } catch (e) { return false; }
+  }
+  function setTeacher(on) {
+    try { on ? localStorage.setItem(TEACHER_KEY, "1") : localStorage.removeItem(TEACHER_KEY); } catch (e) {}
+  }
 
   function getName() {
     try { return (localStorage.getItem(KEY) || "").trim(); } catch (e) { return ""; }
@@ -22,6 +32,15 @@
       bar.id = "eq-student-bar";
       bar.style.cssText = "position:sticky;top:0;z-index:40;background:#232966;color:#fff;font-size:.82rem;font-weight:700;padding:7px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-body, sans-serif);";
       document.body.prepend(bar);
+    }
+    if (isTeacher()) {
+      bar.style.background = "#b5462f";
+      bar.innerHTML = `👩‍🏫 Chế độ giáo viên — mở hết các phần, không lưu kết quả <button id="eq-teacher-off" style="background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;cursor:pointer;">Tắt</button>`;
+      document.getElementById("eq-teacher-off").addEventListener("click", () => {
+        setTeacher(false);
+        location.reload();
+      });
+      return;
     }
     const name = getName();
     bar.innerHTML = name
@@ -56,9 +75,12 @@
   window.EQStudent = {
     getName,
     setName,
+    isTeacher,
+    setTeacher,
     // Ensures we have a name, prompting if needed. Call this before
     // starting a unit (not on every page load) so it doesn't nag.
     ensureName() {
+      if (isTeacher()) return "";
       let name = getName();
       if (!name) promptForName();
       return getName();
@@ -69,6 +91,7 @@
     // forces a fresh name entry. If no name is saved yet, behaves like
     // ensureName(). Call this at the start of each Unit/section.
     confirmStudent() {
+      if (isTeacher()) return "";
       const name = getName();
       if (!name) return promptForName();
       const isStillThem = window.confirm(`Bạn có phải là ${name} không?`);
