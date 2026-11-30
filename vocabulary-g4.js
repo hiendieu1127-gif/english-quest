@@ -616,6 +616,7 @@ function renderStepper() {
 
 // Stages unlock in order: a student must finish stage N before opening stage N+1.
 function isStageUnlocked(idx) {
+  if (window.EQStudent && window.EQStudent.isTeacher && window.EQStudent.isTeacher()) return true;
   return STAGES.slice(0, idx).every(s => stageDone[s.key]);
 }
 
