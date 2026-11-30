@@ -786,7 +786,7 @@ function runSequential(host, stageKey, items, onDone) {
         </div>`;
     } else if (stageKey === "missing-word") {
       body = `
-        <div class="runner-prompt"><div class="prompt-label">Chọn từ còn thiếu</div><div class="prompt-main prompt-sentence prompt-speak" id="prompt-speak">🔊 ${item.sentence.replace("___", '<span class="blank">&nbsp;</span>')}</div></div>
+        <div class="runner-prompt"><div class="prompt-label">Chọn từ còn thiếu</div><div class="prompt-main prompt-sentence prompt-speak" id="prompt-speak">${item.sentence.replace("___", '<span class="blank">&nbsp;</span>')}</div></div>
         <div class="runner-options">
           ${item.opts.map((o, oi) => `<div class="runner-opt" data-idx="${oi}"><span class="opt-letter">${String.fromCharCode(65 + oi)}</span>${o}</div>`).join("")}
         </div>
@@ -822,13 +822,15 @@ function runSequential(host, stageKey, items, onDone) {
       </div>`;
 
     if (stageKey === "missing-word") {
-      // read the FULL sentence, answer included (e.g. "Do you live in this flat?")
-      const spoken = item.word.example;
-      speakWord(spoken);
+      // cô Hiền: do NOT read the sentence before the student answers — it would give the answer away.
+      // Stop anything still being read from the previous question; the full sentence (answer included)
+      // is read only after the student has chosen (see finishAnswer), and the prompt can then be tapped to hear it again.
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const promptEl = document.getElementById("prompt-speak");
       if (promptEl) {
-        promptEl.style.cursor = "pointer";
-        promptEl.addEventListener("click", () => speakWord(spoken));
+        promptEl.addEventListener("click", () => {
+          if (host.querySelector('.runner-opt[data-locked="1"]')) speakWord(item.word.example);
+        });
       }
     }
 
@@ -890,7 +892,11 @@ function runSequential(host, stageKey, items, onDone) {
       }
       window.EQMascot && window.EQMascot.show("mascot-box", correct ? "correct" : "wrong");
       revealFullTranslation();
-      if (stageKey === "missing-word" && item.word.example) speakWord(item.word.example);
+      if (stageKey === "missing-word" && item.word.example) {
+        speakWord(item.word.example);
+        const promptEl = document.getElementById("prompt-speak");
+        if (promptEl) { promptEl.style.cursor = "pointer"; promptEl.insertAdjacentText("afterbegin", "🔊 "); }
+      }
       const isLastOfQueue = i === queue.length - 1;
       actions.innerHTML = `<button class="btn btn-primary" id="runner-continue">${isLastOfQueue ? "Tiếp tục" : "Câu tiếp theo"}</button>`;
       document.getElementById("runner-continue").addEventListener("click", () => {
