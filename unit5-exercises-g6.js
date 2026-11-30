@@ -3,7 +3,8 @@
 // Source: teacher Hien's screenshots (reading "Trang An" + phrase table + Part A /
 // Part B with answer key, Listening fill-in-the-blanks + teacher's script).
 // Part A chunks + Vietnamese translations: written by Claude, approved by cô Hiền.
-// Listening audio: g6-u5-listen.wav (recorded and uploaded by cô Hiền).
+// Listening audio: 5 files, one per sentence — g6-u5-listen-1.wav … g6-u5-listen-5.wav
+// (recorded and uploaded by cô Hiền).
 // AI voice: Vocabulary cards only (when the student taps a card).
 // No Pronunciation section in this unit (cô Hiền: not needed).
 // Scored sections: Answer the questions (4) + Sentence Ordering (4) + Listening (5) = 13 total.
@@ -103,10 +104,11 @@ const ORDER_ITEMS = [
   },
 ];
 
-// ---- Listening: one recording, 5 sentences (some with 2 blanks) — script from cô Hiền ----
+// ---- Listening: 5 sentences (some with 2 blanks), each with its own recording — script from cô Hiền ----
 // parts[] are the text pieces around the blanks: parts.length === answers.length + 1.
 // Sentence 2 changed to "go down to the town" (cô Hiền approved).
-const LISTEN_AUDIO = "g6-u5-listen.wav";
+// audio file of sentence N: g6-u5-listen-N.wav
+const listenAudio = id => `g6-u5-listen-${id}.wav`;
 const LISTEN_ITEMS = [
   { id: 1, parts: ["The island is too", "to go round by", "."], answers: ["large", "motorbike"] },
   { id: 2, parts: ["I want to go down to the", "to buy some", "."], answers: ["town", "food"] },
@@ -464,7 +466,7 @@ function listenFull(item) {
   return item.parts.reduce((s, p, idx) => s + (idx ? ` ${item.answers[idx - 1]} ` : "") + p, "").replace(/\s+/g, " ").replace(/ \./g, ".").trim();
 }
 
-// ---- 5. Listening (scored: 5, one point per SENTENCE) — one recording, all sentences on screen ----
+// ---- 5. Listening (scored: 5, one point per SENTENCE) — each sentence has its own ▶ player ----
 // A sentence counts as correct only if every blank in it is right.
 // Sentences still wrong come back in a "Vòng 2" retry round (saved as retries, not re-scored).
 function runListenRound(items, round) {
@@ -473,10 +475,10 @@ function runListenRound(items, round) {
 
   host.innerHTML = `
     ${retryHeader(round)}
-    <audio class="q-audio" controls preload="auto" src="${LISTEN_AUDIO}"></audio>
-    <p class="tf-vi" style="margin:0 0 12px;">Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền từ còn thiếu vào mỗi chỗ trống.</p>
+    <p class="tf-vi" style="margin:0 0 12px;">Mỗi câu có một bài nghe riêng. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền từ còn thiếu vào mỗi chỗ trống.</p>
     ${items.map(item => `
       <div class="tf-item listen-item" data-id="${item.id}">
+        <audio class="q-audio" controls preload="none" src="${listenAudio(item.id)}"></audio>
         <span class="verb-num">${item.id}.</span>
         ${item.parts.map((p, idx) => (idx ? `<input type="text" class="fitb-input listen-blank" data-id="${item.id}" data-b="${idx - 1}" autocomplete="off" autocapitalize="off" spellcheck="false"> ` : "") + p).join(" ")}
         <div class="fitb-feedback" id="listen-feedback-${item.id}"></div>
@@ -487,6 +489,10 @@ function runListenRound(items, round) {
     <div class="fitb-feedback" id="listen-feedback"></div>`;
 
   if (round > 1) host.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Only one sentence plays at a time.
+  const players = Array.from(host.querySelectorAll("audio"));
+  players.forEach(p => p.addEventListener("play", () => players.forEach(o => { if (o !== p) o.pause(); })));
 
   const inputs = Array.from(host.querySelectorAll(".listen-blank"));
   const checkBtn = host.querySelector("#listen-check");
@@ -500,8 +506,7 @@ function runListenRound(items, round) {
       return;
     }
     checkBtn.disabled = true;
-    const audioEl = host.querySelector("audio");
-    audioEl && audioEl.pause();
+    host.querySelectorAll("audio").forEach(a => a.pause());
     const wrongItems = [];
     items.forEach(item => {
       const boxes = inputs.filter(inp => Number(inp.dataset.id) === item.id);
