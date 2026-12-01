@@ -91,6 +91,9 @@ const REVIEW_EXTRA = {
       ["I would also like to be a reporter.", "Mình cũng muốn trở thành phóng viên."],
       ["I like travelling and seeing new things.", "Mình thích đi du lịch và khám phá những điều mới."],
       ["I would like to be a firefighter because I want to help people.", "Mình muốn trở thành lính cứu hỏa vì mình muốn giúp đỡ mọi người."],
+      // from cô Hiền's Unit 5 slides: "What would you like to be in the future? – I'd like to be a …"
+      ["I'd like to be a reporter.", "Mình muốn trở thành phóng viên."],
+      ["I'd like to be a gardener.", "Mình muốn trở thành người làm vườn."],
     ],
   },
   6: {
@@ -150,6 +153,8 @@ const REVIEW_MISSING = {
     { stem: "___ I'd like to teach children.", answer: "Because", wrong: ["Why", "What"], vi: "Bởi vì mình muốn dạy trẻ em." },
     { stem: "I'd like to be a ___.", answer: "writer", wrong: ["write", "grow"], vi: "Mình muốn trở thành nhà văn." },
     { stem: "Because I'd like to ___ stories.", answer: "write", wrong: ["grow", "writer"], vi: "Bởi vì mình muốn viết truyện." },
+    { stem: "What would you like to ___ in the future?", answer: "be", wrong: ["writer", "future"], vi: "Bạn muốn trở thành gì trong tương lai?" },
+    { stem: "I'd like ___ a reporter.", answer: "to be", wrong: ["be to", "being"], vi: "Mình muốn trở thành phóng viên." },
   ],
   6: [
     { stem: "___ the music room?", answer: "Where's", wrong: ["Floor", "Left"], vi: "Phòng âm nhạc ở đâu?" },
