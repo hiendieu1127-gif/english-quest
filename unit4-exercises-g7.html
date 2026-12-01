@@ -97,14 +97,6 @@
   .listen-done { color:#3fae4f; }
   .pron-listen-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px 0 14px; }
   .pron-listen { background:#eef2ff; border:1px solid #c7d2ff; color:#3d5bd9; border-radius:999px; padding:6px 12px; font-weight:800; font-size:.88rem; cursor:pointer; }
-  /* --- Bonus: /ʃ/ – /ʒ/ columns --- */
-  .bonus-target { font-size:1.6rem; margin:6px 0 2px; }
-  .bonus-choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:360px; margin:0 auto; }
-  .bonus-choice { justify-content:center; font-size:1.4rem; padding:14px; }
-  .bonus-cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
-  .bonus-col { border:2px solid #e2e2e2; border-radius:12px; padding:10px; min-height:90px; background:#fff; }
-  .bonus-col-head { font-weight:900; font-size:1.2rem; text-align:center; border-bottom:2px solid #eee; padding-bottom:6px; margin-bottom:8px; color: var(--page-color); }
-  .bonus-word { display:inline-block; background:#eafbea; border:1px solid #3fae4f; border-radius:8px; padding:3px 9px; margin:3px; font-weight:700; }
 </style>
 </head>
 <body data-page="lessons" style="--page-color: var(--c-exercises);">
@@ -129,7 +121,7 @@
       <div class="container">
         <span class="eyebrow" style="border-color: var(--page-color);"><a href="unit-g7.html?u=4" style="color:inherit;">Unit 4: Music And Arts</a></span>
         <h1 style="margin-bottom:4px;">Exercises</h1>
-        <p>Pronunciation, Listening, Bonus, Reading, Vocabulary, Choose the correct answer, True/False.</p>
+        <p>Pronunciation, Listening, Reading, Vocabulary, Choose the correct answer, True/False.</p>
       </div>
     </section>
 
@@ -138,11 +130,10 @@
         <div class="eq-crumb-row" id="eq-crumb-row">
           <button class="eq-crumb" data-target="panel-pron"><span class="eq-crumb-num">1</span>Pronunciation</button>
           <button class="eq-crumb" data-target="panel-listen"><span class="eq-crumb-num">2</span>Listening</button>
-          <button class="eq-crumb" data-target="panel-bonus"><span class="eq-crumb-num">3</span>Bonus</button>
-          <button class="eq-crumb" data-target="panel-reading"><span class="eq-crumb-num">4</span>Reading</button>
-          <button class="eq-crumb" data-target="panel-vocab"><span class="eq-crumb-num">5</span>Vocabulary</button>
-          <button class="eq-crumb" data-target="panel-mcq"><span class="eq-crumb-num">6</span>Choose the answer</button>
-          <button class="eq-crumb" data-target="panel-tf"><span class="eq-crumb-num">7</span>True/False</button>
+          <button class="eq-crumb" data-target="panel-reading"><span class="eq-crumb-num">3</span>Reading</button>
+          <button class="eq-crumb" data-target="panel-vocab"><span class="eq-crumb-num">4</span>Vocabulary</button>
+          <button class="eq-crumb" data-target="panel-mcq"><span class="eq-crumb-num">5</span>Choose the answer</button>
+          <button class="eq-crumb" data-target="panel-tf"><span class="eq-crumb-num">6</span>True/False</button>
         </div>
 
         <div id="mascot-box" class="mascot-box"></div>
@@ -158,13 +149,6 @@
           <div class="runner-card">
             <p class="eq-instruction">Listen and fill in the blanks.</p>
             <div id="listen-wrap"></div>
-          </div>
-        </div>
-
-        <div class="ex-panel" id="panel-bonus">
-          <div class="runner-card">
-            <p class="eq-instruction">Bonus: Xếp các từ vừa điền vào đúng cột /ʃ/ hoặc /ʒ/.</p>
-            <div id="bonus-wrap"></div>
           </div>
         </div>
 
@@ -236,7 +220,7 @@
 <script src="student-gate.js?v=20261130"></script>
 <script type="module" src="results-service.js?v=4"></script>
 <script src="eq-progress.js?v=3"></script>
-<script src="unit4-exercises-g7.js?v=1"></script>
+<script src="unit4-exercises-g7.js?v=2"></script>
 <script src="section-lock.js?v=20261130"></script>
 <script src="mascot.js"></script>
 </body>
