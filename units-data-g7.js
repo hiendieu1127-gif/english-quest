@@ -19,7 +19,7 @@ const EQ_UNITS = [
   { id: 2, title: "Healthy Living", status: "in-progress", vocabulary: "vocabulary-g7.html?unit=g7-unit2", grammar: "unit2-grammar-g7.html", exercises: "unit2-exercises-g7.html" },
   { id: 3, title: "Community Service", status: "in-progress", vocabulary: "vocabulary-g7.html?unit=g7-unit3", grammar: "unit3-grammar-g7.html", exercises: "unit3-exercises-g7.html" },
   { id: 4, title: "Music And Arts", status: "in-progress", vocabulary: "vocabulary-g7.html?unit=g7-unit4", grammar: "unit4-grammar-g7.html", exercises: "unit4-exercises-g7.html" },
-  { id: 5, title: "Food And Drink", status: "not-started", vocabulary: null, grammar: null, exercises: null },
+  { id: 5, title: "Food And Drink", status: "in-progress", vocabulary: "vocabulary-g7.html?unit=g7-unit5", grammar: "unit5-grammar-g7.html", exercises: "unit5-exercises-g7.html" },
   { id: 6, title: "A Visit To A School", status: "not-started", vocabulary: null, grammar: null, exercises: null },
   { id: 7, title: "Traffic", status: "not-started", vocabulary: null, grammar: null, exercises: null },
   { id: 8, title: "Films", status: "not-started", vocabulary: null, grammar: null, exercises: null },
