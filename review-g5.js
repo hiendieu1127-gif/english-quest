@@ -242,8 +242,62 @@ const BOOK_DIALOGUES = {
       ],
     },
   ],
-  // 4, 5, 6: waiting for cô Hiền's book pages (section stays hidden while empty)
-  4: [],
+  // 4: two "Read and complete" pages cô Hiền sent (pictures cropped from the book pages)
+  4: [
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-1.jpg",
+      lines: [
+        { sp: "A", t: "What do you like doing in your free time?" },
+        { sp: "B", t: "I like ___.", blank: { options: ["going for a walk", "surfing the Internet", "playing the violin"], answer: 0, vi: "Mình thích đi bộ." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-2.jpg",
+      lines: [
+        { sp: "A", t: "What does your brother like doing in his free time?" },
+        { sp: "B", t: "He likes ___ the Internet.", blank: { options: ["surfing", "watering", "listening"], answer: 0, vi: "Anh ấy thích lướt mạng." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-3.jpg",
+      lines: [
+        { sp: "A", t: "Do you like playing ___?", blank: { options: ["the violin", "the piano", "volleyball"], answer: 0, vi: "Bạn có thích chơi violin không?" } },
+        { sp: "B", t: "Yes, I do. I like ___ it in my free time.", blank: { options: ["playing", "watching", "going"], answer: 0, vi: "Có. Mình thích chơi nó vào thời gian rảnh." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-4.jpg",
+      lines: [
+        { sp: "A", t: "___ do you like doing in your free time?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn thích làm gì vào thời gian rảnh?" } },
+        { sp: "B", t: "I like playing the ___.", blank: { options: ["guitar", "violin", "piano"], answer: 0, vi: "Mình thích chơi đàn guitar." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-5.jpg",
+      lines: [
+        { sp: "A", t: "What do you like doing in your free time?" },
+        { sp: "B", t: "I ___ films.", blank: { options: ["like watching", "like reading", "like playing"], answer: 0, vi: "Mình thích xem phim." } },
+        { sp: "A", t: "What type of films ___ like watching?", blank: { options: ["do you", "are you", "does you"], answer: 0, vi: "Bạn thích xem loại phim nào?" } },
+        { sp: "B", t: "I like watching ___.", blank: { options: ["cartoons", "stories", "music"], answer: 0, vi: "Mình thích xem phim hoạt hình." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-6.jpg",
+      lines: [
+        { sp: "A", t: "___ do you do at the weekend?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn làm gì vào cuối tuần?" } },
+        { sp: "B", t: "I usually water ___.", blank: { options: ["the flowers", "the Internet", "the piano"], answer: 0, vi: "Mình thường xuyên tưới hoa." } },
+        { sp: "A", t: "___ you always help your mother with the cooking at the weekend?", blank: { options: ["Do", "Does", "Are"], answer: 0, vi: "Bạn có luôn luôn giúp mẹ nấu ăn vào cuối tuần không?" } },
+        { sp: "B", t: "No, I don't. Just sometimes." },
+      ],
+    },
+  ],
+  // 5, 6: waiting for cô Hiền's book pages (section stays hidden while empty)
   5: [],
   6: [],
 };
