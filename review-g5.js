@@ -246,7 +246,7 @@ const BOOK_DIALOGUES = {
   4: [
     {
       title: "Read and complete",
-      img: "img/review4-ex5-1.jpg",
+      img: "img/review4-ex5-1.jpg?v=2",
       lines: [
         { sp: "A", t: "What do you like doing in your free time?" },
         { sp: "B", t: "I like ___.", blank: { options: ["going for a walk", "surfing the Internet", "playing the violin"], answer: 0, vi: "Mình thích đi bộ." } },
@@ -254,7 +254,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review4-ex5-2.jpg",
+      img: "img/review4-ex5-2.jpg?v=2",
       lines: [
         { sp: "A", t: "What does your brother like doing in his free time?" },
         { sp: "B", t: "He likes ___ the Internet.", blank: { options: ["surfing", "watering", "listening"], answer: 0, vi: "Anh ấy thích lướt mạng." } },
@@ -262,7 +262,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review4-ex5-3.jpg",
+      img: "img/review4-ex5-3.jpg?v=2",
       lines: [
         { sp: "A", t: "Do you like playing ___?", blank: { options: ["the violin", "the piano", "volleyball"], answer: 0, vi: "Bạn có thích chơi violin không?" } },
         { sp: "B", t: "Yes, I do. I like ___ it in my free time.", blank: { options: ["playing", "watching", "going"], answer: 0, vi: "Có. Mình thích chơi nó vào thời gian rảnh." } },
@@ -270,7 +270,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review4-ex5-4.jpg",
+      img: "img/review4-ex5-4.jpg?v=2",
       lines: [
         { sp: "A", t: "___ do you like doing in your free time?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn thích làm gì vào thời gian rảnh?" } },
         { sp: "B", t: "I like playing the ___.", blank: { options: ["guitar", "violin", "piano"], answer: 0, vi: "Mình thích chơi đàn guitar." } },
@@ -278,7 +278,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review4-ex5-5.jpg",
+      img: "img/review4-ex5-5.jpg?v=2",
       lines: [
         { sp: "A", t: "What do you like doing in your free time?" },
         { sp: "B", t: "I ___ films.", blank: { options: ["like watching", "like reading", "like playing"], answer: 0, vi: "Mình thích xem phim." } },
@@ -288,7 +288,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review4-ex5-6.jpg",
+      img: "img/review4-ex5-6.jpg?v=2",
       lines: [
         { sp: "A", t: "___ do you do at the weekend?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn làm gì vào cuối tuần?" } },
         { sp: "B", t: "I usually water ___.", blank: { options: ["the flowers", "the Internet", "the piano"], answer: 0, vi: "Mình thường xuyên tưới hoa." } },
