@@ -4,8 +4,8 @@
 // reading + its 5 questions). The 5 True/False sentences and all Vietnamese translations
 // are Claude's — please review.
 // Listening audio (made + uploaded by teacher Hien): g7-u4-listen-1.wav … g7-u4-listen-5.wav
-// Scored sections: Pronunciation (5) + Listening (9 blanks) + Bonus (9 words)
-// + Choose the correct answer (5) + True/False (5) = 33 total.
+// Scored sections: Pronunciation (5) + Listening (9 blanks)
+// + Choose the correct answer (5) + True/False (5) = 28 total. (Bonus /ʃ/–/ʒ/ removed at teacher Hien's request.)
 // Reading and Vocabulary are practice-only.
 // AI voice: Pronunciation words + the vocabulary cards after the reading only.
 // ============================================================
@@ -33,19 +33,6 @@ const LISTEN_ITEMS = [
   { id: 3, audio: "g7-u4-listen-3.wav", parts: ["The children are watching ", { key: "3a", answer: "Treasure" }, " Island in their room."] },
   { id: 4, audio: "g7-u4-listen-4.wav", parts: ["The new washing ", { key: "4a", answer: "machine" }, " looks ", { key: "4b", answer: "unusual" }, "."] },
   { id: 5, audio: "g7-u4-listen-5.wav", parts: ["It is a ", { key: "5a", answer: "pleasure" }, " to go ", { key: "5b", answer: "fishing" }, " at the weekend."] },
-];
-
-// ---- Bonus: put the 9 words from the listening into the right column ----
-const BONUS_ITEMS = [
-  { id: 1, word: "she", answer: "ʃ" },
-  { id: 2, word: "leisure", answer: "ʒ" },
-  { id: 3, word: "show", answer: "ʃ" },
-  { id: 4, word: "television", answer: "ʒ" },
-  { id: 5, word: "treasure", answer: "ʒ" },
-  { id: 6, word: "machine", answer: "ʃ" },
-  { id: 7, word: "unusual", answer: "ʒ" },
-  { id: 8, word: "pleasure", answer: "ʒ" },
-  { id: 9, word: "fishing", answer: "ʃ" },
 ];
 
 // ---- Reading (from the book, no Vietnamese translation) ----
@@ -114,7 +101,7 @@ const TF_ITEMS = [
 
 // ============================================================
 // Results saving — same saveQueue-serialized pattern as unit3-exercises-g7.js.
-// 33 scored items: 5 Pronunciation + 9 Listening + 9 Bonus + 5 Choose + 5 True/False.
+// 28 scored items: 5 Pronunciation + 9 Listening + 5 Choose + 5 True/False.
 // Score is based on the FIRST attempt only — retry rounds are saved separately.
 // ============================================================
 const UNIT_ID = "g7-unit4";
@@ -129,7 +116,7 @@ function listenBlanks() {
 }
 
 function eqTotalItems() {
-  return PRON_ITEMS.length + listenBlanks() + BONUS_ITEMS.length + MCQ_ITEMS.length + TF_ITEMS.length;
+  return PRON_ITEMS.length + listenBlanks() + MCQ_ITEMS.length + TF_ITEMS.length;
 }
 
 function eqRecordAndSave(key, question, studentAnswer, correctAnswer, correct) {
@@ -236,7 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   runPronRound(PRON_ITEMS, 1);
   runListenRound(LISTEN_ITEMS, 1);
-  runBonusRound(BONUS_ITEMS, 1);
   renderReading();
   renderVocab();
   runMCQRound(MCQ_ITEMS, 1);
@@ -383,75 +369,7 @@ function runListenRound(items, round, wrongKeys) {
   });
 }
 
-// ---- 3. Bonus (scored: 9) — put each word from the listening into the /ʃ/ or /ʒ/ column ----
-const bonusPlaced = { "ʃ": [], "ʒ": [] };
-function runBonusRound(items, round) {
-  const host = document.getElementById("bonus-wrap");
-  if (!host) return;
-  const total = items.length;
-  let i = 0;
-  const wrongItems = [];
-  const placed = bonusPlaced; // shared across rounds so words already sorted stay in their column
-
-  function columnsHtml() {
-    return `
-      <div class="bonus-cols">
-        <div class="bonus-col"><div class="bonus-col-head">/ʃ/</div>${placed["ʃ"].map(w => `<span class="bonus-word">${w}</span>`).join("")}</div>
-        <div class="bonus-col"><div class="bonus-col-head">/ʒ/</div>${placed["ʒ"].map(w => `<span class="bonus-word">${w}</span>`).join("")}</div>
-      </div>`;
-  }
-
-  function render() {
-    const item = items[i];
-    host.innerHTML = `
-      ${retryHeader(round)}
-      ${renderDots(i, total)}
-      <div class="mcq-def bonus-target">${item.word}</div>
-      <p class="tf-vi" style="text-align:center;">Từ này thuộc cột nào?</p>
-      <div class="bonus-choices">
-        <button type="button" class="mcq-option bonus-choice" data-sound="ʃ">/ʃ/</button>
-        <button type="button" class="mcq-option bonus-choice" data-sound="ʒ">/ʒ/</button>
-      </div>
-      <div class="fitb-feedback" id="bonus-feedback"></div>
-      ${columnsHtml()}`;
-
-    let answered = false;
-    const buttons = host.querySelectorAll(".bonus-choice");
-    const feedback = host.querySelector("#bonus-feedback");
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (answered) return;
-        answered = true;
-        const chosen = btn.dataset.sound;
-        const correct = chosen === item.answer;
-        buttons.forEach(b => {
-          b.disabled = true;
-          if (b.dataset.sound === item.answer) b.classList.add("correct");
-        });
-        if (!correct) btn.classList.add("wrong");
-        window.EQSound && (correct ? window.EQSound.correct() : window.EQSound.wrong());
-        window.EQMascot && window.EQMascot.show("mascot-box", correct ? "correct" : "wrong");
-        feedback.innerHTML = correct
-          ? `✓ Chính xác! <b>${item.word}</b> thuộc cột /${item.answer}/.`
-          : `Chưa đúng. <b>${item.word}</b> thuộc cột /${item.answer}/.`;
-        feedback.className = correct ? "fitb-feedback ok" : "fitb-feedback no";
-        eqRecordAndSave(`bonus-${item.id}`, `Bonus: ${item.word} — /ʃ/ hay /ʒ/?`, `/${chosen}/`, `/${item.answer}/`, correct);
-        if (correct) placed[item.answer].push(item.word);
-        else wrongItems.push(item);
-        host.querySelector(".bonus-cols").outerHTML = columnsHtml();
-        addNextButton(feedback, () => {
-          i++;
-          if (i < total) render();
-          else if (wrongItems.length) runBonusRound(wrongItems, round + 1);
-          else showSectionComplete(host, "Em đã hoàn thành phần Bonus.", true, "complete_exercise");
-        });
-      });
-    });
-  }
-  render();
-}
-
-// ---- 4. Reading (practice only) ----
+// ---- 3. Reading (practice only) ----
 function renderReading() {
   const el = document.getElementById("reading-text");
   if (el) el.innerHTML = READING_HTML;
@@ -459,7 +377,7 @@ function renderReading() {
   toVocabBtn && toVocabBtn.addEventListener("click", () => switchPanel("panel-vocab"));
 }
 
-// ---- 5. Vocabulary (practice only): 3-column flip-card grid, always with audio ----
+// ---- 4. Vocabulary (practice only): 3-column flip-card grid, always with audio ----
 function renderVocab() {
   const host = document.getElementById("vocab-grid");
   if (!host) return;
@@ -477,7 +395,7 @@ function renderVocab() {
   });
 }
 
-// ---- 6. Choose the correct answer (scored: 5) — "Dịch" translates the question only ----
+// ---- 5. Choose the correct answer (scored: 5) — "Dịch" translates the question only ----
 function runMCQRound(items, round) {
   const host = document.getElementById("mcq-wrap");
   if (!host) return;
@@ -545,7 +463,7 @@ function runMCQRound(items, round) {
   render();
 }
 
-// ---- 7. True / False (scored: 5) — meaning hidden behind "Dịch" (question only) ----
+// ---- 6. True / False (scored: 5) — meaning hidden behind "Dịch" (question only) ----
 function runTFRound(items, round) {
   const host = document.getElementById("tf-list");
   if (!host) return;
@@ -612,7 +530,7 @@ function runTFRound(items, round) {
   });
 }
 
-// ---- Numbered-pill navigation between the 7 sections ----
+// ---- Numbered-pill navigation between the 6 sections ----
 function switchPanel(targetId) {
   document.querySelectorAll(".ex-panel").forEach(p => p.classList.remove("active"));
   document.getElementById(targetId).classList.add("active");
