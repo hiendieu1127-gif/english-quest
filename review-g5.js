@@ -1,5 +1,5 @@
 // ============================================================
-// Grade 5 — Review (ôn tập) for one Unit:  review-g5.html?u=1 / ?u=2 / ?u=3
+// Grade 5 — Review (ôn tập) for one Unit:  review-g5.html?u=1 … ?u=6
 //
 // Content comes ONLY from what the unit already has on the website:
 //   - words/pictures/sentences in vocabulary.js (VOCAB_UNITS_G5)
@@ -63,6 +63,49 @@ const REVIEW_EXTRA = {
       ["My new friend is very friendly and active.", "Người bạn mới của tôi rất thân thiện và năng động."],
     ],
   },
+  4: {
+    words: [
+      ["friends", "những người bạn"], ["watching films", "xem phim"], ["free time", "thời gian rảnh"], ["cartoons", "phim hoạt hình"],
+      ["at the weekend", "vào cuối tuần"], ["comic books", "truyện tranh"], ["playing sports", "chơi thể thao"],
+      ["volleyball", "bóng chuyền"], ["swimming pool", "bể bơi"],
+    ],
+    sentences: [
+      ["Peter likes watching films in his free time.", "Peter thích xem phim vào thời gian rảnh."],
+      ["Linda often plays the piano at the weekend.", "Linda thường chơi đàn piano vào cuối tuần."],
+      ["What do you like doing in your free time?", "Bạn thích làm gì vào thời gian rảnh?"],
+      ["I always play volleyball at the weekend.", "Mình luôn luôn chơi bóng chuyền vào cuối tuần."],
+      // from cô Hiền's Unit 4 slides: "What do you like doing in your free time? – I like …"
+      ["I like surfing the Internet.", "Mình thích lướt mạng."],
+      ["I like going for a walk.", "Mình thích đi bộ."],
+      ["I like watering the flowers.", "Mình thích tưới nước cho hoa."],
+    ],
+  },
+  5: {
+    words: [
+      ["pilot", "phi công"], ["enjoy flying", "thích bay"], ["travel", "đi du lịch"], ["around the world", "khắp thế giới"],
+      ["seeing new things", "khám phá những điều mới"], ["reporter", "phóng viên"], ["firefighter", "lính cứu hỏa"],
+    ],
+    sentences: [
+      ["I'd like to be a pilot because I enjoy flying.", "Mình muốn trở thành phi công vì mình thích bay."],
+      ["I can travel to many different places around the world.", "Mình có thể đi đến nhiều nơi khác nhau trên khắp thế giới."],
+      ["I would also like to be a reporter.", "Mình cũng muốn trở thành phóng viên."],
+      ["I like travelling and seeing new things.", "Mình thích đi du lịch và khám phá những điều mới."],
+      ["I would like to be a firefighter because I want to help people.", "Mình muốn trở thành lính cứu hỏa vì mình muốn giúp đỡ mọi người."],
+    ],
+  },
+  6: {
+    words: [
+      ["school", "trường học"], ["library", "thư viện"], ["gym", "phòng tập thể dục"], ["ground floor", "tầng trệt"],
+      ["computer room", "phòng máy tính"], ["corridor", "hành lang"], ["turn left", "rẽ trái"],
+    ],
+    sentences: [
+      ["There are many rooms in the school.", "Có nhiều phòng trong trường."],
+      ["The library is on the ground floor.", "Thư viện ở tầng trệt."],
+      ["My favourite room is the computer room.", "Phòng yêu thích của mình là phòng máy tính."],
+      ["Go along the corridor.", "Đi dọc hành lang."],
+      ["Go along the corridor and turn left.", "Đi dọc hành lang và rẽ trái."],
+    ],
+  },
 };
 
 // ---- Missing Word: the unit's own Missing Word sentences, with hand-picked wrong
@@ -89,6 +132,32 @@ const REVIEW_MISSING = {
     { stem: "He's ___.", answer: "friendly", wrong: ["his", "she"], vi: "Anh ấy thân thiện." },
     { stem: "What's ___ like?", answer: "she", wrong: ["her", "his"], vi: "Cô ấy là người như thế nào?" },
     { stem: "She's ___.", answer: "clever", wrong: ["her", "he"], vi: "Cô ấy thông minh." },
+  ],
+  4: [
+    { stem: "What do you like ___ in your free time?", answer: "doing", wrong: ["weekend", "often"], vi: "Bạn thích làm gì vào thời gian rảnh?" },
+    { stem: "I like ___ the violin.", answer: "playing", wrong: ["always", "music"], vi: "Mình thích chơi violin." },
+    { stem: "What do you do at the ___?", answer: "weekend", wrong: ["usually", "never"], vi: "Bạn làm gì vào cuối tuần?" },
+    { stem: "I ___ listen to music.", answer: "usually", wrong: ["weekend", "doing"], vi: "Mình thường xuyên nghe nhạc." },
+    { stem: "I ___ go shopping on Sundays.", answer: "rarely", wrong: ["violin", "playing"], vi: "Mình hiếm khi đi mua sắm vào Chủ nhật." },
+    { stem: "I like ___ the Internet.", answer: "surfing", wrong: ["surf", "usually"], vi: "Mình thích lướt mạng." },
+    { stem: "I like going for a ___.", answer: "walk", wrong: ["flowers", "music"], vi: "Mình thích đi bộ." },
+    { stem: "I like ___ the flowers.", answer: "watering", wrong: ["water", "often"], vi: "Mình thích tưới nước cho hoa." },
+  ],
+  5: [
+    { stem: "What would you like to be in the ___?", answer: "future", wrong: ["Why", "Because"], vi: "Bạn muốn trở thành gì trong tương lai?" },
+    { stem: "I'd ___ to be a firefighter.", answer: "like", wrong: ["Why", "writer"], vi: "Mình muốn trở thành lính cứu hỏa." },
+    { stem: "___ would you like to be a teacher?", answer: "Why", wrong: ["Because", "Doctor"], vi: "Tại sao bạn muốn trở thành giáo viên?" },
+    { stem: "___ I'd like to teach children.", answer: "Because", wrong: ["Why", "What"], vi: "Bởi vì mình muốn dạy trẻ em." },
+    { stem: "I'd like to be a ___.", answer: "writer", wrong: ["write", "grow"], vi: "Mình muốn trở thành nhà văn." },
+    { stem: "Because I'd like to ___ stories.", answer: "write", wrong: ["grow", "writer"], vi: "Bởi vì mình muốn viết truyện." },
+  ],
+  6: [
+    { stem: "___ the music room?", answer: "Where's", wrong: ["Floor", "Left"], vi: "Phòng âm nhạc ở đâu?" },
+    { stem: "It's on the ___ floor.", answer: "third", wrong: ["way", "past"], vi: "Nó ở tầng 3." },
+    { stem: "Could you tell me the ___ to the computer room, please?", answer: "way", wrong: ["floor", "left"], vi: "Bạn có thể chỉ cho mình đường đến phòng máy tính được không?" },
+    { stem: "Go ___. It's on the first floor.", answer: "upstairs", wrong: ["floor", "way"], vi: "Đi lên lầu. Nó ở tầng 1." },
+    { stem: "Go downstairs and turn ___.", answer: "left", wrong: ["past", "way"], vi: "Đi xuống lầu và rẽ trái." },
+    { stem: "Go ___ the art room and turn right.", answer: "past", wrong: ["floor", "third"], vi: "Đi qua phòng mỹ thuật và rẽ phải." },
   ],
 };
 
@@ -173,6 +242,64 @@ const BOOK_DIALOGUES = {
       ],
     },
   ],
+  // 4: two "Read and complete" pages cô Hiền sent (pictures cropped from the book pages)
+  4: [
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-1.jpg",
+      lines: [
+        { sp: "A", t: "What do you like doing in your free time?" },
+        { sp: "B", t: "I like ___.", blank: { options: ["going for a walk", "surfing the Internet", "playing the violin"], answer: 0, vi: "Mình thích đi bộ." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-2.jpg",
+      lines: [
+        { sp: "A", t: "What does your brother like doing in his free time?" },
+        { sp: "B", t: "He likes ___ the Internet.", blank: { options: ["surfing", "watering", "listening"], answer: 0, vi: "Anh ấy thích lướt mạng." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-3.jpg",
+      lines: [
+        { sp: "A", t: "Do you like playing ___?", blank: { options: ["the violin", "the piano", "volleyball"], answer: 0, vi: "Bạn có thích chơi violin không?" } },
+        { sp: "B", t: "Yes, I do. I like ___ it in my free time.", blank: { options: ["playing", "watching", "going"], answer: 0, vi: "Có. Mình thích chơi nó vào thời gian rảnh." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-4.jpg",
+      lines: [
+        { sp: "A", t: "___ do you like doing in your free time?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn thích làm gì vào thời gian rảnh?" } },
+        { sp: "B", t: "I like playing the ___.", blank: { options: ["guitar", "violin", "piano"], answer: 0, vi: "Mình thích chơi đàn guitar." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-5.jpg",
+      lines: [
+        { sp: "A", t: "What do you like doing in your free time?" },
+        { sp: "B", t: "I ___ films.", blank: { options: ["like watching", "like reading", "like playing"], answer: 0, vi: "Mình thích xem phim." } },
+        { sp: "A", t: "What type of films ___ like watching?", blank: { options: ["do you", "are you", "does you"], answer: 0, vi: "Bạn thích xem loại phim nào?" } },
+        { sp: "B", t: "I like watching ___.", blank: { options: ["cartoons", "stories", "music"], answer: 0, vi: "Mình thích xem phim hoạt hình." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review4-ex5-6.jpg",
+      lines: [
+        { sp: "A", t: "___ do you do at the weekend?", blank: { options: ["What", "Where", "Who"], answer: 0, vi: "Bạn làm gì vào cuối tuần?" } },
+        { sp: "B", t: "I usually water ___.", blank: { options: ["the flowers", "the Internet", "the piano"], answer: 0, vi: "Mình thường xuyên tưới hoa." } },
+        { sp: "A", t: "___ you always help your mother with the cooking at the weekend?", blank: { options: ["Do", "Does", "Are"], answer: 0, vi: "Bạn có luôn luôn giúp mẹ nấu ăn vào cuối tuần không?" } },
+        { sp: "B", t: "No, I don't. Just sometimes." },
+      ],
+    },
+  ],
+  // 5, 6: waiting for cô Hiền's book pages (section stays hidden while empty)
+  5: [],
+  6: [],
 };
 
 // ============================================================
@@ -191,9 +318,16 @@ function buildWordPool() {
   const seen = new Set();
   const pool = [];
   (REVIEW_UNIT ? REVIEW_UNIT.words : []).forEach(w => {
-    if (!w.en || isSentence(w.en) || w.group === "this-that") return;
+    // pictured phrases stay even when long ("go along the corridor")
+    if (!w.en || (isSentence(w.en) && !w.icon) || w.group === "this-that") return;
     const k = normKey(w.en);
-    if (seen.has(k)) return;
+    if (seen.has(k)) {
+      // same word listed twice in the unit (Tap Pairs + Multiple Choice): keep its group/photo
+      const prev = pool.find(p => normKey(p.en) === k);
+      if (!prev.group && w.group) prev.group = w.group;
+      if (!prev.icon && w.icon) prev.icon = w.icon;
+      return;
+    }
     seen.add(k);
     pool.push({ en: w.en, vi: w.vi, icon: w.icon || null, group: w.group || "" });
   });
