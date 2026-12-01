@@ -159,6 +159,61 @@ var VOCAB_UNITS_G7 = [
       { id: "g7u3-taught-ex", en: "teach – taught", vi: "dạy", example: "Last year, we taught English to homeless children.", blank: "taught", stages: ["missing-word"], viFull: "Năm ngoái, chúng tôi đã dạy tiếng Anh cho trẻ em vô gia cư.", viBlanked: "Năm ngoái, chúng tôi đã ___ tiếng Anh cho trẻ em vô gia cư." },
     ],
   },
+  {
+    id: "g7-unit4",
+    number: 4,
+    title: "Music And Arts",
+    subtitle: "Global Success 7 · New Vocabulary",
+    words: [
+      // Tap Pairs (10 words) — from teacher Hien's slides
+      { id: "g7u4-classical-music", en: "classical music", vi: "nhạc cổ điển", stages: ["tap-pairs"] },
+      { id: "g7u4-play-the-piano", en: "play the piano", vi: "chơi đàn piano", stages: ["tap-pairs"] },
+      { id: "g7u4-spare-time", en: "in my spare time", vi: "vào thời gian rảnh của tôi", stages: ["tap-pairs"] },
+      { id: "g7u4-instrument", en: "instrument", vi: "nhạc cụ", stages: ["tap-pairs"] },
+      { id: "g7u4-hobby", en: "hobby", vi: "sở thích", stages: ["tap-pairs"] },
+      { id: "g7u4-take-photos", en: "take photos", vi: "chụp ảnh", stages: ["tap-pairs"] },
+      { id: "g7u4-landscape", en: "landscape", vi: "phong cảnh", stages: ["tap-pairs"] },
+      { id: "g7u4-share", en: "share", vi: "chia sẻ", stages: ["tap-pairs"] },
+      { id: "g7u4-impressive", en: "impressive", vi: "ấn tượng", stages: ["tap-pairs"] },
+      { id: "g7u4-object", en: "object", vi: "đồ vật, hiện vật", stages: ["tap-pairs"] },
+
+      // Picture Matching (8 words) — ảnh do cô Hiền gửi
+      { id: "g7u4-paintbrush", en: "paintbrush", vi: "cọ vẽ", icon: "img/vocab-g7-u4-paintbrush.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-camera", en: "camera", vi: "máy ảnh", icon: "img/vocab-g7-u4-camera.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-painting", en: "painting", vi: "bức tranh", icon: "img/vocab-g7-u4-painting.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-musical-instruments", en: "musical instruments", vi: "nhạc cụ", icon: "img/vocab-g7-u4-musical-instruments.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-water-puppet-show", en: "water puppet show", vi: "múa rối nước", icon: "img/vocab-g7-u4-water-puppet-show.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-art-gallery", en: "art gallery", vi: "phòng trưng bày nghệ thuật", icon: "img/vocab-g7-u4-art-gallery.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-concert-hall", en: "concert hall", vi: "phòng hòa nhạc", icon: "img/vocab-g7-u4-concert-hall.jpg", stages: ["picture-matching"] },
+      { id: "g7u4-actress", en: "actress", vi: "nữ diễn viên", icon: "img/vocab-g7-u4-actress.jpg", stages: ["picture-matching"] },
+
+      // Multiple Choice (11 words) — the 4 marked sentence-shuffle are also used there
+      { id: "g7u4-artist", en: "artist", vi: "nghệ sĩ, họa sĩ", stages: ["multiple-choice"] },
+      { id: "g7u4-composer", en: "composer", vi: "nhà soạn nhạc", stages: ["multiple-choice"] },
+      { id: "g7u4-musician", en: "musician", vi: "nhạc sĩ, nhạc công", stages: ["multiple-choice", "sentence-shuffle"], example: "My uncle is a famous musician.", chunks: ["My uncle", "is", "a famous", "musician."], viHint: "My uncle = chú tôi · musician = nhạc sĩ", viFull: "Chú tôi là một nhạc sĩ nổi tiếng." },
+      { id: "g7u4-painter", en: "painter", vi: "họa sĩ", stages: ["multiple-choice"] },
+      { id: "g7u4-puppet-theatre", en: "puppet theatre", vi: "nhà hát múa rối", stages: ["multiple-choice"] },
+      { id: "g7u4-music-festival", en: "music festival", vi: "lễ hội âm nhạc", stages: ["multiple-choice", "sentence-shuffle"], example: "We went to a music festival last summer.", chunks: ["We", "went", "to a music festival", "last summer."], viHint: "went = đã đi · last summer = mùa hè năm ngoái", viFull: "Mùa hè năm ngoái chúng tôi đã đi lễ hội âm nhạc." },
+      { id: "g7u4-for-pleasure", en: "for pleasure", vi: "để giải trí, cho vui", stages: ["multiple-choice", "sentence-shuffle"], example: "I paint for pleasure at weekends.", chunks: ["I", "paint", "for pleasure", "at weekends."], viHint: "paint = vẽ tranh · at weekends = vào cuối tuần", viFull: "Tôi vẽ tranh cho vui vào cuối tuần." },
+      { id: "g7u4-id-prefer-to", en: "I'd prefer to + V", vi: "tôi thích ... hơn", stages: ["multiple-choice", "sentence-shuffle"], example: "I'd prefer to go to the art gallery.", chunks: ["I'd prefer to", "go", "to", "the art gallery."], viHint: "go = đi · the art gallery = phòng trưng bày nghệ thuật", viFull: "Tôi thích đi phòng trưng bày nghệ thuật hơn." },
+      { id: "g7u4-exhibit", en: "exhibit", vi: "triển lãm", stages: ["multiple-choice"] },
+      { id: "g7u4-sculpture", en: "sculpture", vi: "tác phẩm điêu khắc", stages: ["multiple-choice"] },
+      { id: "g7u4-foreign-tourist", en: "foreign tourist", vi: "khách du lịch nước ngoài", stages: ["multiple-choice"] },
+
+      // Missing Word (5 sentences)
+      { id: "g7u4-different-from-ex", en: "different from", vi: "khác với", example: "Rock music is different from classical music.", blank: "different from", stages: ["missing-word"], viFull: "Nhạc rock khác với nhạc cổ điển.", viBlanked: "Nhạc rock ___ nhạc cổ điển." },
+      { id: "g7u4-not-as-fun-as-ex", en: "not as fun as", vi: "không vui bằng", example: "Watching TV is not as fun as playing the piano.", blank: "not as fun as", stages: ["missing-word"], viFull: "Xem TV không vui bằng chơi đàn piano.", viBlanked: "Xem TV ___ chơi đàn piano." },
+      { id: "g7u4-share-ex", en: "share", vi: "chia sẻ", example: "I want to share my photos with my friends.", blank: "share", stages: ["missing-word"], viFull: "Tôi muốn chia sẻ ảnh của mình với bạn bè.", viBlanked: "Tôi muốn ___ ảnh của mình với bạn bè." },
+      { id: "g7u4-take-photos-ex", en: "take photos", vi: "chụp ảnh", example: "My dad likes to take photos of landscapes.", blank: "take photos", stages: ["missing-word"], viFull: "Bố tôi thích chụp ảnh phong cảnh.", viBlanked: "Bố tôi thích ___ phong cảnh." },
+      { id: "g7u4-hobby-ex", en: "hobby", vi: "sở thích", example: "Painting is my favourite hobby.", blank: "hobby", stages: ["missing-word"], viFull: "Vẽ tranh là sở thích yêu thích của tôi.", viBlanked: "Vẽ tranh là ___ yêu thích của tôi." },
+
+      // Sentence Shuffle — 4 more sentences (contain / display / valuable / visited)
+      { id: "g7u4-contain", en: "contain", vi: "chứa", stages: ["sentence-shuffle"], example: "This museum contains many old objects.", chunks: ["This museum", "contains", "many", "old objects."], viHint: "contains = chứa · old objects = đồ vật cổ", viFull: "Bảo tàng này chứa nhiều đồ vật cổ." },
+      { id: "g7u4-display", en: "display", vi: "trưng bày", stages: ["sentence-shuffle"], example: "The gallery displays paintings by young artists.", chunks: ["The gallery", "displays", "paintings", "by young artists."], viHint: "displays = trưng bày · young artists = họa sĩ trẻ", viFull: "Phòng tranh trưng bày tranh của các họa sĩ trẻ." },
+      { id: "g7u4-valuable", en: "valuable", vi: "có giá trị", stages: ["sentence-shuffle"], example: "These sculptures are very valuable.", chunks: ["These sculptures", "are", "very", "valuable."], viHint: "sculptures = tác phẩm điêu khắc · valuable = có giá trị", viFull: "Những tác phẩm điêu khắc này rất có giá trị." },
+      { id: "g7u4-visited", en: "visited", vi: "được ghé thăm", stages: ["sentence-shuffle"], example: "Many foreign tourists visited the art museum last year.", chunks: ["Many foreign tourists", "visited", "the art museum", "last year."], viHint: "visited = đã ghé thăm · last year = năm ngoái", viFull: "Năm ngoái, nhiều khách du lịch nước ngoài đã ghé thăm bảo tàng nghệ thuật." },
+    ],
+  },
 ];
 
 
@@ -612,7 +667,10 @@ function runSequential(host, stageKey, items, onDone) {
         const box = document.getElementById("translate-text");
         box.style.display = "block";
         if (stageKey === "sentence-shuffle") {
-          box.textContent = item.word.viFull;
+          // viHint (optional): only about half the chunks translated, shown before the sentence is built.
+          // The whole-sentence translation (viFull) appears once the student has answered.
+          const shuffleDone = document.getElementById("shuffle-pool")?.dataset.locked === "1";
+          box.textContent = shuffleDone || !item.word.viHint ? item.word.viFull : item.word.viHint;
         } else {
           const answered = !!host.querySelector('.runner-opt[data-locked="1"]');
           box.textContent = answered ? item.word.viFull : item.word.viBlanked;
