@@ -214,6 +214,71 @@ var VOCAB_UNITS_G7 = [
       { id: "g7u4-visited", en: "visited", vi: "được ghé thăm", stages: ["sentence-shuffle"], example: "Many foreign tourists visited the art museum last year.", chunks: ["Many foreign tourists", "visited", "the art museum", "last year."], viHint: "visited = đã ghé thăm · last year = năm ngoái", viFull: "Năm ngoái, nhiều khách du lịch nước ngoài đã ghé thăm bảo tàng nghệ thuật." },
     ],
   },
+  {
+    id: "g7-unit5",
+    number: 5,
+    title: "Food And Drink",
+    subtitle: "Global Success 7 · New Vocabulary",
+    words: [
+      // Tap Pairs (12 words) — from teacher Hien's slides
+      { id: "g7u5-what-can-i-get-you", en: "What can I get you?", vi: "Bạn muốn dùng gì?", stages: ["tap-pairs"] },
+      { id: "g7u5-an-order-of", en: "an order of ...", vi: "một phần (món) ...", stages: ["tap-pairs"] },
+      { id: "g7u5-can", en: "can", vi: "lon", stages: ["tap-pairs"] },
+      { id: "g7u5-menu", en: "menu", vi: "thực đơn", stages: ["tap-pairs"] },
+      { id: "g7u5-right-back", en: "I'll be right back.", vi: "Tôi sẽ quay lại ngay.", stages: ["tap-pairs"] },
+      { id: "g7u5-lemonade", en: "lemonade", vi: "nước chanh", stages: ["tap-pairs"] },
+      { id: "g7u5-mineral-water", en: "mineral water", vi: "nước khoáng", stages: ["tap-pairs"] },
+      { id: "g7u5-winter-melon-juice", en: "winter melon juice", vi: "nước bí đao", stages: ["tap-pairs"] },
+      { id: "g7u5-late-night", en: "late night", vi: "đêm khuya", stages: ["tap-pairs"] },
+      { id: "g7u5-bone", en: "bone", vi: "xương", stages: ["tap-pairs"] },
+      { id: "g7u5-snack", en: "snack", vi: "bữa ăn nhẹ", stages: ["tap-pairs"] },
+      { id: "g7u5-taste", en: "taste", vi: "hương vị", stages: ["tap-pairs"] },
+
+      // Picture Matching (15 words) — ảnh do cô Hiền gửi
+      { id: "g7u5-salt", en: "a teaspoon of salt", vi: "một thìa cà phê muối", icon: "img/vocab-g7-u5-salt.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-milk", en: "400 millilitres of milk", vi: "400 mi-li-lít sữa", icon: "img/vocab-g7-u5-milk.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-beef", en: "a kilo of beef", vi: "một ký thịt bò", icon: "img/vocab-g7-u5-beef.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-water", en: "a litre of water", vi: "một lít nước", icon: "img/vocab-g7-u5-water.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-sugar", en: "a tablespoon of sugar", vi: "một thìa canh đường", icon: "img/vocab-g7-u5-sugar.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-flour", en: "200 grams of flour", vi: "200 gam bột mì", icon: "img/vocab-g7-u5-flour.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-spring-rolls", en: "spring rolls", vi: "nem rán, chả giò", icon: "img/vocab-g7-u5-spring-rolls.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-omelette", en: "omelette", vi: "trứng tráng", icon: "img/vocab-g7-u5-omelette.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-pancakes", en: "pancakes", vi: "bánh kếp", icon: "img/vocab-g7-u5-pancakes.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-butter", en: "butter", vi: "bơ", icon: "img/vocab-g7-u5-butter.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-onions", en: "onions", vi: "hành tây", icon: "img/vocab-g7-u5-onions.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-pepper", en: "pepper", vi: "hạt tiêu", icon: "img/vocab-g7-u5-pepper.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-sticky-rice", en: "sticky rice", vi: "gạo nếp, xôi", icon: "img/vocab-g7-u5-sticky-rice.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-broken-rice", en: "broken rice", vi: "cơm tấm", icon: "img/vocab-g7-u5-broken-rice.jpg", stages: ["picture-matching"] },
+      { id: "g7u5-grilled-pork", en: "grilled pork", vi: "thịt (heo) nướng", icon: "img/vocab-g7-u5-grilled-pork.jpg", stages: ["picture-matching"] },
+
+      // Multiple Choice (9 words)
+      { id: "g7u5-pork", en: "pork", vi: "thịt lợn, thịt heo", stages: ["multiple-choice"] },
+      { id: "g7u5-fish-sauce", en: "fish sauce", vi: "nước mắm", stages: ["multiple-choice"] },
+      { id: "g7u5-roast-chicken", en: "roast chicken", vi: "gà quay", stages: ["multiple-choice"] },
+      { id: "g7u5-fried-vegetables", en: "fried vegetables", vi: "rau xào", stages: ["multiple-choice"] },
+      { id: "g7u5-fried-tofu", en: "fried tofu", vi: "đậu phụ rán, đậu hũ chiên", stages: ["multiple-choice"] },
+      { id: "g7u5-shrimp", en: "shrimp", vi: "tôm", stages: ["multiple-choice"] },
+      { id: "g7u5-rice-noodles", en: "rice noodles", vi: "bánh phở, sợi phở", stages: ["multiple-choice"] },
+      { id: "g7u5-best-kind-of-rice", en: "the best kind of rice", vi: "loại gạo ngon nhất", stages: ["multiple-choice"] },
+      { id: "g7u5-potatoes", en: "potatoes", vi: "khoai tây", stages: ["multiple-choice"] },
+
+      // Missing Word (8 sentences)
+      { id: "g7u5-main-ex", en: "main", vi: "chính", example: "Beef and chicken are the main ingredients.", blank: "main", stages: ["missing-word"], viFull: "Thịt bò và thịt gà là những nguyên liệu chính.", viBlanked: "Thịt bò và thịt gà là những nguyên liệu ___." },
+      { id: "g7u5-slice-ex", en: "slice", vi: "lát", example: "Put a slice of beef on the noodles.", blank: "slice", stages: ["missing-word"], viFull: "Đặt một lát thịt bò lên trên bánh phở.", viBlanked: "Đặt một ___ thịt bò lên trên bánh phở." },
+      { id: "g7u5-common-ex", en: "common", vi: "phổ biến", example: "Pho is a common dish in Viet Nam.", blank: "common", stages: ["missing-word"], viFull: "Phở là một món ăn phổ biến ở Việt Nam.", viBlanked: "Phở là một món ăn ___ ở Việt Nam." },
+      { id: "g7u5-big-pot-ex", en: "big pot", vi: "nồi lớn", example: "Cook the bones in a big pot.", blank: "big pot", stages: ["missing-word"], viFull: "Nấu xương trong một nồi lớn.", viBlanked: "Nấu xương trong một ___." },
+      { id: "g7u5-thin-slices-ex", en: "cut into thin slices", vi: "thái thành lát mỏng", example: "The beef is cut into thin slices.", blank: "cut into thin slices", stages: ["missing-word"], viFull: "Thịt bò được thái thành lát mỏng.", viBlanked: "Thịt bò được ___." },
+      { id: "g7u5-broth-ex", en: "broth", vi: "nước dùng", example: "The broth of pho is made from beef bones.", blank: "broth", stages: ["missing-word"], viFull: "Nước dùng của phở được làm từ xương bò.", viBlanked: "___ của phở được làm từ xương bò." },
+      { id: "g7u5-stewing-ex", en: "stewing", vi: "hầm, ninh", example: "My mum is stewing the beef with potatoes.", blank: "stewing", stages: ["missing-word"], viFull: "Mẹ tôi đang hầm thịt bò với khoai tây.", viBlanked: "Mẹ tôi đang ___ thịt bò với khoai tây." },
+      { id: "g7u5-boneless-ex", en: "boneless", vi: "không xương", example: "I'd like some boneless chicken, please.", blank: "boneless", stages: ["missing-word"], viFull: "Cho tôi một ít thịt gà không xương nhé.", viBlanked: "Cho tôi một ít thịt gà ___ nhé." },
+
+      // Sentence Shuffle (4 sentences) — viHint translates about half the chunks
+      { id: "g7u5-all-times", en: "at all times of the day", vi: "vào mọi thời điểm trong ngày", stages: ["sentence-shuffle"], example: "People eat pho at all times of the day.", chunks: ["People", "eat pho", "at all times", "of the day."], viHint: "eat pho = ăn phở · at all times = vào mọi lúc", viFull: "Mọi người ăn phở vào mọi thời điểm trong ngày." },
+      { id: "g7u5-order-of", en: "an order of", vi: "một phần", stages: ["sentence-shuffle"], example: "I'd like an order of spring rolls, please.", chunks: ["I'd like", "an order of", "spring rolls,", "please."], viHint: "I'd like = tôi muốn · spring rolls = nem rán", viFull: "Cho tôi một phần nem rán nhé." },
+      { id: "g7u5-can-of", en: "a can of", vi: "một lon", stages: ["sentence-shuffle"], example: "Can I have a can of lemonade, please?", chunks: ["Can I have", "a can of", "lemonade,", "please?"], viHint: "a can of = một lon · lemonade = nước chanh", viFull: "Cho tôi một lon nước chanh được không?" },
+      { id: "g7u5-right-back-menu", en: "I'll be right back", vi: "tôi sẽ quay lại ngay", stages: ["sentence-shuffle"], example: "I'll be right back with the menu for you.", chunks: ["I'll be right back", "with", "the menu", "for you."], viHint: "the menu = thực đơn · for you = cho bạn", viFull: "Tôi sẽ quay lại ngay với thực đơn cho bạn." },
+    ],
+  },
 ];
 
 
