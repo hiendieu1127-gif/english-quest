@@ -91,8 +91,9 @@
   .mcq-options-1col { grid-template-columns: 1fr; }
 
   /* --- Remember! card (same content as teacher Hien's slide) --- */
-  .remember-card { background:#fff; border:1px solid #e2e2e2; border-radius:16px; padding:16px 18px; margin-bottom:18px; }
-  .remember-title { font-weight:800; font-size:1.05rem; margin-bottom:10px; }
+  .grammar-theory { margin-bottom:18px; }
+  .grammar-theory summary { cursor:pointer; font-weight:800; font-size:1.05rem; color: var(--page-color); }
+  .remember-title { font-weight:800; font-size:1.05rem; margin:14px 0 10px; }
   .remember-box { background:#fdf0cc; border-radius:12px; padding:14px 16px; }
   .remember-box h3 { margin:0 0 8px; color:#2e86ab; font-size:1.2rem; }
   .remember-box p { margin:0 0 10px; line-height:1.6; }
@@ -129,7 +130,8 @@
 
     <section class="section" style="padding-top:10px;">
       <div class="container">
-        <div class="remember-card">
+        <details class="runner-card grammar-theory" open>
+          <summary>📘 Lý thuyết — bấm để ẩn / hiện</summary>
           <div class="remember-title">Comparisons: like, different from, (not) as ... as</div>
           <div class="remember-box">
             <h3>Remember!</h3>
@@ -142,7 +144,7 @@
             <p><b class="rk">not as + adj + as</b> = không ... bằng ... → một thứ "hơn" hoặc "kém" thứ kia.<br>
               <span class="rex">Example: Classical music is not as exciting as rock.</span></p>
           </div>
-        </div>
+        </details>
 
         <div class="eq-crumb-row" id="eq-crumb-row">
           <button class="eq-crumb" data-target="panel-mcq"><span class="eq-crumb-num">1</span>Bài 1</button>
