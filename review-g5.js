@@ -332,21 +332,21 @@ const BOOK_DIALOGUES = {
   5: [
     {
       title: "Read and complete",
-      img: "img/review5-ex5-1.jpg",
+      img: "img/review5-ex5-1.jpg?v=2",
       lines: [
         { sp: "", t: "I like plants and flowers. I'd like to be a ___ in the future.", blank: { options: ["gardener", "writer", "reporter"], answer: 0, vi: "Mình thích cây cối và hoa. Mình muốn trở thành người làm vườn trong tương lai." } },
       ],
     },
     {
       title: "Read and complete",
-      img: "img/review5-ex5-2.jpg",
+      img: "img/review5-ex5-2.jpg?v=2",
       lines: [
         { sp: "", t: "I like reading stories. I'd like to be a ___ in the future.", blank: { options: ["writer", "gardener", "firefighter"], answer: 0, vi: "Mình thích đọc truyện. Mình muốn trở thành nhà văn trong tương lai." } },
       ],
     },
     {
       title: "Read and complete",
-      img: "img/review5-ex5-3.jpg",
+      img: "img/review5-ex5-3.jpg?v=2",
       lines: [
         { sp: "A", t: "What would you like ___ in the future?", blank: { options: ["to be", "be", "being"], answer: 0, vi: "Bạn muốn trở thành gì trong tương lai?" } },
         { sp: "B", t: "I'd like to be a ___.", blank: { options: ["firefighter", "teacher", "writer"], answer: 0, vi: "Mình muốn trở thành lính cứu hỏa." } },
@@ -354,7 +354,7 @@ const BOOK_DIALOGUES = {
     },
     {
       title: "Read and complete",
-      img: "img/review5-ex5-4.jpg",
+      img: "img/review5-ex5-4.jpg?v=2",
       lines: [
         { sp: "A", t: "What ___ to be in the future?", blank: { options: ["would you like", "do you like", "would you"], answer: 0, vi: "Bạn muốn trở thành gì trong tương lai?" } },
         { sp: "B", t: "I'd like to be a ___.", blank: { options: ["reporter", "gardener", "doctor"], answer: 0, vi: "Mình muốn trở thành phóng viên." } },
