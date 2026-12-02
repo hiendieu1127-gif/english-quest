@@ -804,7 +804,7 @@ function renderChoiceItem(host, item, ctx) {
 // ============================================================
 // Workbook "Read and complete" — whole dialogue + picture, current blank highlighted
 // ============================================================
-// blanks already answered correctly stay filled in on the next questions of the same dialogue
+// blanks already answered stay filled in (with the right answer) on the next questions of the same dialogue
 const bookFilled = {};
 function renderBookItem(host, item, ctx) {
   const d = item.dialogue;
@@ -856,7 +856,7 @@ function renderBookItem(host, item, ctx) {
       const ans = item.options.find(o => o.key === item.answer).text;
       const blankEl = host.querySelector("#q-blank");
       blankEl.textContent = ans;
-      if (correct) bookFilled[item.dialogueIdx + "-" + item.lineIdx] = ans;
+      bookFilled[item.dialogueIdx + "-" + item.lineIdx] = ans; // right answer stays filled in, even after a wrong pick
       sfx(correct);
       say(fullSentence(item)); // the whole line with the right word, never "blank"
       feedback.textContent = correct ? "✓ Chính xác!" : `Đáp án đúng: ${item.answer}. ${ans}`;
