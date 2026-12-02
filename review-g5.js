@@ -91,6 +91,11 @@ const REVIEW_EXTRA = {
       ["I would also like to be a reporter.", "Mình cũng muốn trở thành phóng viên."],
       ["I like travelling and seeing new things.", "Mình thích đi du lịch và khám phá những điều mới."],
       ["I would like to be a firefighter because I want to help people.", "Mình muốn trở thành lính cứu hỏa vì mình muốn giúp đỡ mọi người."],
+      // from cô Hiền's Unit 5 slides: "What would you like to be in the future? – I'd like to be a …"
+      ["I'd like to be a reporter.", "Mình muốn trở thành phóng viên."],
+      ["I'd like to be a gardener.", "Mình muốn trở thành người làm vườn."],
+      ["Why would you like to be a reporter?", "Tại sao bạn muốn trở thành phóng viên?"],
+      ["Because I'd like to report the news.", "Bởi vì mình muốn đưa tin."],
     ],
   },
   6: {
@@ -106,6 +111,29 @@ const REVIEW_EXTRA = {
       ["Go along the corridor and turn left.", "Đi dọc hành lang và rẽ trái."],
     ],
   },
+};
+
+// ---- 1) Listen from the book ("Listen and tick") — replaces the word-listening for that unit ----
+// audio: file cô Hiền uploads (same names as below); until it exists the line is read by the voice (tts).
+// pics: photos already on the site (book photos to come).
+const REVIEW_LISTEN_TICK = {
+  // Review 4: Track 40 — photos cropped from the book. Key from cô Hiền: 1-b, 2-a
+  4: [
+    { audio: "g5-r4-tick-1.wav", tts: "I like watching cartoons.", answer: 1,
+      pics: ["img/review4-tick-1a.jpg", "img/review4-tick-1b.jpg", "img/review4-tick-1c.jpg"],
+      words: ["play the violin", "watch cartoons", "listen to music"] },
+    { audio: "g5-r4-tick-2.wav", tts: "I like surfing the Internet.", answer: 0,
+      pics: ["img/review4-tick-2a.jpg", "img/review4-tick-2b.jpg", "img/review4-tick-2c.jpg"],
+      words: ["surf the Internet", "go roller skating", "play football"] },
+  ],
+  5: [
+    { audio: "g5-r5-tick-1.wav", tts: "I'd like to be a teacher.", answer: 0,
+      pics: ["img/vocab-g5-u5-teacher.jpg", "img/vocab-g5-u5-doctor.jpg", "img/vocab-g5-u5-reporter.jpg"],
+      words: ["teacher", "doctor", "reporter"] },
+    { audio: "g5-r5-tick-2.wav", tts: "I'd like to be a writer.", answer: 1,
+      pics: ["img/vocab-g5-u5-gardener.jpg", "img/vocab-g5-u5-writer.jpg", "img/vocab-g5-u5-doctor.jpg"],
+      words: ["gardener", "writer", "doctor"] },
+  ],
 };
 
 // ---- Missing Word: the unit's own Missing Word sentences, with hand-picked wrong
@@ -150,6 +178,9 @@ const REVIEW_MISSING = {
     { stem: "___ I'd like to teach children.", answer: "Because", wrong: ["Why", "What"], vi: "Bởi vì mình muốn dạy trẻ em." },
     { stem: "I'd like to be a ___.", answer: "writer", wrong: ["write", "grow"], vi: "Mình muốn trở thành nhà văn." },
     { stem: "Because I'd like to ___ stories.", answer: "write", wrong: ["grow", "writer"], vi: "Bởi vì mình muốn viết truyện." },
+    { stem: "What would you like to ___ in the future?", answer: "be", wrong: ["writer", "future"], vi: "Bạn muốn trở thành gì trong tương lai?" },
+    { stem: "I'd like ___ a reporter.", answer: "to be", wrong: ["be to", "being"], vi: "Mình muốn trở thành phóng viên." },
+    { stem: "Because I'd like to ___ the news.", answer: "report", wrong: ["reporter", "grow"], vi: "Bởi vì mình muốn đưa tin." },
   ],
   6: [
     { stem: "___ the music room?", answer: "Where's", wrong: ["Floor", "Left"], vi: "Phòng âm nhạc ở đâu?" },
@@ -297,8 +328,60 @@ const BOOK_DIALOGUES = {
       ],
     },
   ],
-  // 5, 6: waiting for cô Hiền's book pages (section stays hidden while empty)
-  5: [],
+  // 5: two "Read and complete" pages cô Hiền sent. Pictures 1–4 cropped from the book; 5–6 reuse the unit's photos.
+  5: [
+    {
+      title: "Read and complete",
+      img: "img/review5-ex5-1.jpg",
+      lines: [
+        { sp: "", t: "I like plants and flowers. I'd like to be a ___ in the future.", blank: { options: ["gardener", "writer", "reporter"], answer: 0, vi: "Mình thích cây cối và hoa. Mình muốn trở thành người làm vườn trong tương lai." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review5-ex5-2.jpg",
+      lines: [
+        { sp: "", t: "I like reading stories. I'd like to be a ___ in the future.", blank: { options: ["writer", "gardener", "firefighter"], answer: 0, vi: "Mình thích đọc truyện. Mình muốn trở thành nhà văn trong tương lai." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review5-ex5-3.jpg",
+      lines: [
+        { sp: "A", t: "What would you like ___ in the future?", blank: { options: ["to be", "be", "being"], answer: 0, vi: "Bạn muốn trở thành gì trong tương lai?" } },
+        { sp: "B", t: "I'd like to be a ___.", blank: { options: ["firefighter", "teacher", "writer"], answer: 0, vi: "Mình muốn trở thành lính cứu hỏa." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/review5-ex5-4.jpg",
+      lines: [
+        { sp: "A", t: "What ___ to be in the future?", blank: { options: ["would you like", "do you like", "would you"], answer: 0, vi: "Bạn muốn trở thành gì trong tương lai?" } },
+        { sp: "B", t: "I'd like to be a ___.", blank: { options: ["reporter", "gardener", "doctor"], answer: 0, vi: "Mình muốn trở thành phóng viên." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/vocab-g5-u5-reporter.jpg",
+      lines: [
+        { sp: "A", t: "What would you like to be in the future?" },
+        { sp: "B", t: "I'd like to be a ___.", blank: { options: ["reporter", "gardener", "doctor"], answer: 0, vi: "Mình muốn trở thành phóng viên." } },
+        { sp: "A", t: "Really? Why?" },
+        { sp: "B", t: "___ I'd like to talk to people.", blank: { options: ["Because", "Why", "What"], answer: 0, vi: "Bởi vì mình muốn nói chuyện với mọi người." } },
+      ],
+    },
+    {
+      title: "Read and complete",
+      img: "img/vocab-g5-u5-gardener.jpg",
+      lines: [
+        { sp: "A", t: "Look at the photo. I'd like to do this job in the future." },
+        { sp: "B", t: "Amazing! Why would you like to be a ___?", blank: { options: ["gardener", "reporter", "teacher"], answer: 0, vi: "Tuyệt quá! Tại sao bạn muốn trở thành người làm vườn?" } },
+        { sp: "A", t: "Because ___ to plant trees and flowers.", blank: { options: ["I'd like", "I like", "I'd"], answer: 0, vi: "Bởi vì mình muốn trồng cây và hoa." } },
+        { sp: "B", t: "What an interesting job!" },
+      ],
+    },
+  ],
+  // 6: waiting for cô Hiền's book pages (section stays hidden while empty)
   6: [],
 };
 
@@ -378,7 +461,9 @@ function makeWordQuestions(source, count, prefix, distractorPool) {
 }
 
 const QUESTIONS = {
-  listen: makeWordQuestions(WORD_POOL, REVIEW_COUNTS.listen, "listen"),
+  listen: REVIEW_LISTEN_TICK[REVIEW_UNIT_NUM]
+    ? REVIEW_LISTEN_TICK[REVIEW_UNIT_NUM].map((t, i) => ({ id: "tick-" + (i + 1), tick: t }))
+    : makeWordQuestions(WORD_POOL, REVIEW_COUNTS.listen, "listen"),
   // picture wrong options = other pictured words of the unit (never "eleven" under a photo of a flat)
   picture: makeWordQuestions(WORD_POOL.filter(w => w.icon), REVIEW_COUNTS.picture, "pic", WORD_POOL.filter(w => w.icon)),
   meaning: makeWordQuestions(WORD_POOL.filter(w => !/^\d+$/.test(w.vi) || Math.random() < 0.3), REVIEW_COUNTS.meaning, "mean"),
@@ -603,6 +688,62 @@ function renderWordItem(mode) {
 }
 
 // ============================================================
+// Listen and tick (from the book) — play the track, tap the right picture a/b/c
+// ============================================================
+function renderTickItem(host, item, ctx) {
+  const t = item.tick;
+  const letters = ["a", "b", "c", "d"];
+  host.innerHTML = `
+    ${ctx.top}
+    <span class="q-part-tag">Listen and tick</span>
+    <div style="text-align:center;"><button type="button" class="big-listen-btn" id="t-listen">🔊</button><div class="q-vi" style="margin-top:6px;">Chạm loa để nghe lại</div></div>
+    <div class="tick-pics">
+      ${t.pics.map((src, i) => `<button type="button" class="tick-pic" data-idx="${i}"><span class="mcq-letter">${letters[i]}</span><img src="${escapeHtml(src)}" alt=""></button>`).join("")}
+    </div>
+    <div class="fitb-feedback" id="t-feedback"></div>`;
+  const feedback = host.querySelector("#t-feedback");
+  // the book track if it is on the site, otherwise the voice reads the line
+  let audio = null, audioOk = false;
+  if (t.audio) {
+    audio = new Audio(t.audio);
+    audio.addEventListener("canplaythrough", () => { audioOk = true; }, { once: true });
+  }
+  function play() {
+    if (audio && audioOk) { audio.currentTime = 0; audio.play().catch(() => say(t.tts)); }
+    else say(t.tts);
+  }
+  host.querySelector("#t-listen").addEventListener("click", play);
+  setTimeout(play, 400); // play once when the question appears
+  let answered = false;
+  host.querySelectorAll(".tick-pic").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const idx = Number(btn.dataset.idx);
+      const correct = idx === t.answer;
+      host.querySelectorAll(".tick-pic").forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.idx) === t.answer) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      sfx(correct);
+      feedback.innerHTML = (correct ? "✓ Chính xác!" : `Đáp án đúng: ${letters[t.answer]}`) +
+        ` <span style="color:#666;font-weight:600;">— ${escapeHtml(t.tts)}</span>`;
+      feedback.className = correct ? "fitb-feedback ok" : "fitb-feedback no";
+      ctx.done(correct, {
+        key: item.id,
+        question: "Listen and tick " + (ctx.i + 1) + ": " + t.tts,
+        studentAnswer: letters[idx] + ". " + t.words[idx],
+        correctAnswer: letters[t.answer] + ". " + t.words[t.answer],
+      }, feedback);
+    });
+  });
+}
+function renderListenItem(host, item, ctx) {
+  return item.tick ? renderTickItem(host, item, ctx) : renderWordItem("listen")(host, item, ctx);
+}
+
+// ============================================================
 // Sentence choice (Missing Word / Workbook) — reads the FULL sentence after answering
 // ============================================================
 function fullSentence(item) {
@@ -673,7 +814,8 @@ function renderBookItem(host, item, ctx) {
       text = text.replace("___", `<span style="letter-spacing:1px;color:#aaa;">______</span>`);
     }
     const cur = li === item.lineIdx;
-    return `<div class="book-line${cur ? " current" : ""}"><b style="color:${ln.sp === "A" ? "#5b7cfa" : "#e0703c"};">${ln.sp}:</b> ${text}</div>`;
+    const who = ln.sp ? `<b style="color:${ln.sp === "A" ? "#5b7cfa" : "#e0703c"};">${ln.sp}:</b> ` : "";
+    return `<div class="book-line${cur ? " current" : ""}">${who}${text}</div>`;
   }).join("");
   host.innerHTML = `
     ${ctx.top}
@@ -814,7 +956,7 @@ function renderOrderItem(host, item, ctx) {
 // Sections
 // ============================================================
 const SECTIONS = [
-  { key: "listen", panel: "panel-listen", name: "Listen", renderItem: renderWordItem("listen") },
+  { key: "listen", panel: "panel-listen", name: "Listen", renderItem: renderListenItem },
   { key: "picture", panel: "panel-picture", name: "Pictures", renderItem: renderWordItem("picture") },
   { key: "meaning", panel: "panel-meaning", name: "Meaning", renderItem: renderWordItem("meaning") },
   { key: "missing", panel: "panel-missing", name: "Missing Word", renderItem: renderChoiceItem },
@@ -861,6 +1003,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".unit-back-link").forEach(a => { a.href = "unit-g5.html?u=" + REVIEW_UNIT_NUM; });
   document.getElementById("unit-eyebrow").textContent = UNIT_LABEL;
   document.getElementById("nav-unit-label").textContent = "Unit " + REVIEW_UNIT_NUM;
+  if (REVIEW_LISTEN_TICK[REVIEW_UNIT_NUM]) {
+    document.querySelector("#panel-listen .eq-instruction").textContent = "Nghe rồi chọn hình đúng.";
+  }
 
   // hide sections with no questions, then number the visible pills 1, 2, 3…
   let n = 0;
