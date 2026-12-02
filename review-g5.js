@@ -117,6 +117,15 @@ const REVIEW_EXTRA = {
 // audio: file cô Hiền uploads (same names as below); until it exists the line is read by the voice (tts).
 // pics: photos already on the site (book photos to come).
 const REVIEW_LISTEN_TICK = {
+  // Review 4: Track 40 — photos cropped from the book. Key from cô Hiền: 1-b, 2-a
+  4: [
+    { audio: "g5-r4-tick-1.wav", tts: "I like watching cartoons.", answer: 1,
+      pics: ["img/review4-tick-1a.jpg", "img/review4-tick-1b.jpg", "img/review4-tick-1c.jpg"],
+      words: ["play the violin", "watch cartoons", "listen to music"] },
+    { audio: "g5-r4-tick-2.wav", tts: "I like surfing the Internet.", answer: 0,
+      pics: ["img/review4-tick-2a.jpg", "img/review4-tick-2b.jpg", "img/review4-tick-2c.jpg"],
+      words: ["surf the Internet", "go roller skating", "play football"] },
+  ],
   5: [
     { audio: "g5-r5-tick-1.wav", tts: "I'd like to be a teacher.", answer: 0,
       pics: ["img/vocab-g5-u5-teacher.jpg", "img/vocab-g5-u5-doctor.jpg", "img/vocab-g5-u5-reporter.jpg"],
