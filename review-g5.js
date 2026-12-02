@@ -702,18 +702,23 @@ function renderTickItem(host, item, ctx) {
     </div>
     <div class="fitb-feedback" id="t-feedback"></div>`;
   const feedback = host.querySelector("#t-feedback");
-  // the book track if it is on the site, otherwise the voice reads the line
-  let audio = null, audioOk = false;
+  // Only the recorded book track plays. The voice (tts) is used ONLY if the file is missing
+  // on the site (error loading it) — never "first", never while the file is still loading.
+  if (window.__eqTickAudio) { window.__eqTickAudio.pause(); } // stop the previous question's track
+  let audio = null, audioMissing = !t.audio;
   if (t.audio) {
     audio = new Audio(t.audio);
-    audio.addEventListener("canplaythrough", () => { audioOk = true; }, { once: true });
+    audio.preload = "auto";
+    audio.addEventListener("error", () => { audioMissing = true; }, { once: true });
+    window.__eqTickAudio = audio;
   }
   function play() {
-    if (audio && audioOk) { audio.currentTime = 0; audio.play().catch(() => say(t.tts)); }
-    else say(t.tts);
+    if (audioMissing) { say(t.tts); return; }
+    audio.currentTime = 0;
+    audio.play().catch(() => {}); // autoplay blocked → the student taps the speaker
   }
   host.querySelector("#t-listen").addEventListener("click", play);
-  setTimeout(play, 400); // play once when the question appears
+  play(); // play once when the question appears
   let answered = false;
   host.querySelectorAll(".tick-pic").forEach(btn => {
     btn.addEventListener("click", () => {
