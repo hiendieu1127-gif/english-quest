@@ -185,7 +185,7 @@ const EXAMS = {
     },
   },
   // Đề 3: "The first term test – English 4" (Lap Le Primary School) + đáp án kèm theo. 32 câu.
-  // Listening Task 3 giống hệt Đề 2 Question 3 → dùng lại file nghe g4-final2-listen-7..10.
+  // Listening Task 3: file riêng g4-final3-listen-9..12 (nội dung giống Đề 2 Question 3).
   3: {
     parts: [
       {
@@ -212,10 +212,10 @@ const EXAMS = {
         key: "complete", roman: "L3", name: "Listen and complete", type: "type",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi gõ MỘT từ còn thiếu.",
         items: [
-          { q: "When's your birthday? – It's in ___.", audio: "g4-final2-listen-7", accept: ["September"], explain: "It's in September." },
-          { q: "Where's your school? – It's in the ___.", audio: "g4-final2-listen-8", accept: ["mountains"], explain: "It's in the mountains." },
-          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final2-listen-9", accept: ["art"], explain: "Why do you like art? – Because I want to be a painter." },
-          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final2-listen-10", accept: ["campsite"], explain: "Were you at the campsite last weekend? – Yes, I was." },
+          { q: "When's your birthday? – It's in ___.", audio: "g4-final3-listen-9", accept: ["September"], explain: "It's in September." },
+          { q: "Where's your school? – It's in the ___.", audio: "g4-final3-listen-10", accept: ["mountains"], explain: "It's in the mountains." },
+          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final3-listen-11", accept: ["art"], explain: "Why do you like art? – Because I want to be a painter." },
+          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final3-listen-12", accept: ["campsite"], explain: "Were you at the campsite last weekend? – Yes, I was." },
         ],
       },
       {
