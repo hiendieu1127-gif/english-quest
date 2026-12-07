@@ -89,6 +89,101 @@ const EXAMS = {
       },
     ],
   },
+  // Đề 2: "Bài kiểm tra cuối học kì I – Tiếng Anh 4" (Trường Tiểu học Đại Hà) + đáp án kèm theo. 29 câu tính điểm.
+  // Question 9 (Answer the questions) là câu tự trả lời → để ở phần tự viết, không tính điểm.
+  2: {
+    parts: [
+      {
+        key: "tick", roman: "Q1", name: "Listen and tick", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn tranh đúng A hoặc B.",
+        items: [
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final2-listen-1", optPics: ["img/g4-final2-tick-1a.jpg", "img/g4-final2-tick-1b.jpg"], options: ["Sydney", "Bangkok"], answer: 1, explain: "Where were you last week, Sue? – I was in Bangkok." },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final2-listen-2", optPics: ["img/g4-final2-tick-2a.jpg", "img/g4-final2-tick-2b.jpg"], options: ["London", "Tokyo"], answer: 0, explain: "Were you in Tokyo last month, Anna? – No, I wasn't. I was in London." },
+        ],
+      },
+      {
+        key: "number", roman: "Q2", name: "Listen and number", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi đoạn nghe được 2 lần), rồi chọn tranh đúng A, B, C hoặc D.",
+        items: [
+          { q: "Đoạn 1 nói về tranh nào?", audio: "g4-final2-listen-3", optPics: ["img/g4-final2-num-a.jpg", "img/g4-final2-num-b.jpg", "img/g4-final2-num-c.jpg", "img/g4-final2-num-d.jpg"], options: ["draw", "school", "music", "campsite"], answer: 2, explain: "What subjects do you have today? – We have music." },
+          { q: "Đoạn 2 nói về tranh nào?", audio: "g4-final2-listen-4", optPics: ["img/g4-final2-num-a.jpg", "img/g4-final2-num-b.jpg", "img/g4-final2-num-c.jpg", "img/g4-final2-num-d.jpg"], options: ["draw", "school", "music", "campsite"], answer: 0, explain: "Can she draw? – Yes, she can." },
+          { q: "Đoạn 3 nói về tranh nào?", audio: "g4-final2-listen-5", optPics: ["img/g4-final2-num-a.jpg", "img/g4-final2-num-b.jpg", "img/g4-final2-num-c.jpg", "img/g4-final2-num-d.jpg"], options: ["draw", "school", "music", "campsite"], answer: 3, explain: "Were you on the beach last weekend? – No, I wasn't. I was at the campsite with my family." },
+          { q: "Đoạn 4 nói về tranh nào?", audio: "g4-final2-listen-6", optPics: ["img/g4-final2-num-a.jpg", "img/g4-final2-num-b.jpg", "img/g4-final2-num-c.jpg", "img/g4-final2-num-d.jpg"], options: ["draw", "school", "music", "campsite"], answer: 1, explain: "Where's your school? – It's in the city." },
+        ],
+      },
+      {
+        key: "choose", roman: "Q3", name: "Listen and choose the best answers", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn A, B hoặc C.",
+        items: [
+          { q: "When's your birthday? – It's in ___.", audio: "g4-final2-listen-7", options: ["September", "October", "November"], answer: 0, explain: "It's in September." },
+          { q: "Where's your school? – It's in the ___.", audio: "g4-final2-listen-8", options: ["village", "town", "mountains"], answer: 2, explain: "It's in the mountains." },
+          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final2-listen-9", options: ["music", "English", "art"], answer: 2, explain: "Why do you like art? – Because I want to be a painter." },
+          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final2-listen-10", options: ["zoo", "campsite", "beach"], answer: 1, explain: "Were you at the campsite last weekend? – Yes, I was." },
+        ],
+      },
+      {
+        key: "read", roman: "Q4", name: "Read and choose A, B or C", type: "mcq",
+        instruction: "Nhìn tranh, đọc câu hỏi và chọn câu trả lời đúng A, B hoặc C.",
+        items: [
+          { pic: "img/g4-final2-read-1.jpg", q: "What time do you have lunch?", options: ["I have lunch at twelve fifteen.", "I have lunch at twelve thirty.", "I have lunch at twelve o'clock."], answer: 1, explain: "Kim dài chỉ số 6, kim ngắn ở giữa 12 và 1 → twelve thirty (12 giờ 30)." },
+          { pic: "img/g4-final2-read-2.jpg", q: "Where were you last month?", options: ["I was in Tokyo.", "I were in Tokyo.", "I was on Tokyo."], answer: 0, explain: "I đi với was; in + tên thành phố → I was in Tokyo." },
+          { pic: "img/g4-final2-read-3.jpg", q: "Is your sports day in July?", options: ["No, it is.", "Yes, it is.", "No, it isn't."], answer: 2, explain: "Lịch ghi JUNE (tháng 6), không phải July → No, it isn't." },
+          { pic: "img/g4-final2-read-4.jpg", q: "How many gardens are there at your school?", options: ["There are one.", "There is one gardens.", "There is one."], answer: 2, explain: "Một khu vườn → There is one." },
+        ],
+      },
+      {
+        key: "fill", roman: "Q5", name: "Read and complete", type: "passage",
+        instruction: "Chọn từ trong khung điền vào mỗi chỗ trống.",
+        title: "Sarah",
+        box: ["art", "computer rooms", "Japan", "garden"],
+        passage: "Hello, my name is Sarah. I am ten years old. I'm from {1}. I study in a school in London. There is a big {2} at my school. My favourite subject is {3}. I also like computers a lot! There are two {4} where we learn IT every Wednesday. After school, I often go for a walk in the park with my friends.",
+        items: [
+          { blank: 1, options: ["art", "computer rooms", "Japan", "garden"], answer: 2, explain: "I'm from + tên nước → Japan." },
+          { blank: 2, options: ["art", "computer rooms", "Japan", "garden"], answer: 3, explain: "There is a big garden: có một khu vườn lớn (a + danh từ số ít)." },
+          { blank: 3, options: ["art", "computer rooms", "Japan", "garden"], answer: 0, explain: "My favourite subject is art: môn học yêu thích là Mĩ thuật." },
+          { blank: 4, options: ["art", "computer rooms", "Japan", "garden"], answer: 1, explain: "two computer rooms (số nhiều) — nơi học IT." },
+        ],
+      },
+      {
+        key: "tf", roman: "Q6", name: "Read and tick True or False", type: "passage",
+        instruction: "Đọc đoạn văn, chọn True (đúng) hoặc False (sai).",
+        title: "Jack",
+        passage: "This is Jack. He is my best friend. He is from Australia. He has been in Thailand for two years. He has two older brothers. They all live in a big house in Bangkok. Jack and his brothers go to the beach in the summer. They play beach ball or go swimming. Jack is very strong and he can swim fast.",
+        items: [
+          { q: "Jack is from Thailand.", options: ["True", "False"], answer: 1, explain: "He is from Australia. (Jack chỉ sống ở Thái Lan.)" },
+          { q: "Jack goes to the beach in the summer.", options: ["True", "False"], answer: 0, explain: "Jack and his brothers go to the beach in the summer." },
+          { q: "Jack isn't strong.", options: ["True", "False"], answer: 1, explain: "Jack is very strong." },
+          { q: "Jack can swim fast.", options: ["True", "False"], answer: 0, explain: "…he can swim fast." },
+        ],
+      },
+      {
+        key: "write", roman: "Q7", name: "Look and write", type: "type",
+        instruction: "Nhìn tranh rồi gõ từ còn thiếu.",
+        items: [
+          { pic: "img/g4-final2-write-1.jpg", q: "I'm from ___.", accept: ["Viet Nam", "Vietnam"], explain: "Bạn gái cầm cờ đỏ sao vàng → Viet Nam." },
+          { pic: "img/g4-final2-write-2.jpg", q: "In Britain, it's ___ o'clock.", accept: ["one", "1"], explain: "Đồng hồ ở London chỉ 1:00 → one o'clock." },
+          { pic: "img/g4-final2-write-3.jpg", q: "I have ___ today.", accept: ["English"], explain: "Sách Tiếng Anh 4 → English." },
+        ],
+      },
+      {
+        key: "order", roman: "Q8", name: "Order the words to make sentences", type: "order",
+        instruction: "Chạm vào các từ theo đúng thứ tự để tạo thành câu.",
+        items: [
+          { given: ["is", "time", "it", "What"], end: "?", answer: ["What", "time", "is", "it"] },
+          { given: ["one", "There", "at", "is", "my school", "computer room"], end: ".", answer: ["There", "is", "one", "computer room", "at", "my school"] },
+          { given: ["chips", "want", "I", "to eat", "some"], end: ".", answer: ["I", "want", "to eat", "some", "chips"] },
+          { given: ["sports day", "in", "Our", "November", "is"], end: ".", answer: ["Our", "sports day", "is", "in", "November"] },
+        ],
+      },
+    ],
+    writing: {
+      label: "Question 9",
+      title: "Answer the questions.",
+      intro: "Trả lời các câu hỏi sau về em:",
+      questions: ["Can you ride a bike?", "Where's your school?", "What's your favourite subject?"],
+      sample: "1. Yes, I can. / No, I can't.\n2. It's in the village. (It's in the town. / It's in the city.)\n3. It's English. / My favourite subject is English.",
+    },
+  },
 };
 
 
@@ -530,12 +625,12 @@ function writingHtml() {
   try { draft = localStorage.getItem(WRITING_DRAFT_KEY) || ""; } catch (e) {}
   return `
     <div class="runner-card mt-writing" style="margin:0 0 16px;">
-      <p class="eq-instruction">Writing · Task 2. ${escapeHtml(w.title)} <span style="font-weight:600;color:#555;">(Không tính điểm — em tự viết nhé.)</span></p>
-      <p style="margin:0 0 4px;font-weight:700;">Use the questions below to help you:</p>
+      <p class="eq-instruction">${escapeHtml(w.label || "Writing · Task 2")}. ${escapeHtml(w.title)} <span style="font-weight:600;color:#555;">(Không tính điểm — em tự viết nhé.)</span></p>
+      <p style="margin:0 0 4px;font-weight:700;">${escapeHtml(w.intro || "Use the questions below to help you:")}</p>
       <ul style="margin:0 0 10px 18px;">${w.questions.map(q => `<li>${escapeHtml(q)}</li>`).join("")}</ul>
-      <textarea class="mt-fix-input mt-writing-input" rows="6" style="max-width:100%;resize:vertical;" placeholder="Viết 4–5 câu tiếng Anh…">${escapeHtml(draft)}</textarea>
+      <textarea class="mt-fix-input mt-writing-input" rows="6" style="max-width:100%;resize:vertical;" placeholder="${escapeHtml(w.placeholder || "Viết câu trả lời bằng tiếng Anh…")}">${escapeHtml(draft)}</textarea>
       <button type="button" class="q-listen-btn mt-writing-sample-btn" style="margin-top:10px;">Xem bài viết tham khảo</button>
-      <p class="mt-writing-sample book-dialogue" style="display:none;">${escapeHtml(w.sample)}</p>
+      <p class="mt-writing-sample book-dialogue" style="display:none;">${escapeHtml(w.sample).replace(/\n/g, "<br>")}</p>
     </div>`;
 }
 function bindWriting(host) {
