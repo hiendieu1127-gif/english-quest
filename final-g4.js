@@ -184,6 +184,105 @@ const EXAMS = {
       sample: "1. Yes, I can. / No, I can't.\n2. It's in the village. (It's in the town. / It's in the city.)\n3. It's English. / My favourite subject is English.",
     },
   },
+  // Đề 3: "The first term test – English 4" (Lap Le Primary School) + đáp án kèm theo. 32 câu.
+  // Listening Task 3 giống hệt Đề 2 Question 3 → dùng lại file nghe g4-final2-listen-7..10.
+  3: {
+    parts: [
+      {
+        key: "number", roman: "L1", name: "Listen and number", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi đoạn nghe được 2 lần), rồi chọn tranh đúng A, B, C hoặc D.",
+        items: [
+          { q: "Đoạn 1 nói về tranh nào?", audio: "g4-final3-listen-1", optPics: ["img/g4-final3-num-a.jpg", "img/g4-final3-num-b.jpg", "img/g4-final3-num-c.jpg", "img/g4-final3-num-d.jpg"], options: ["go to school", "maths", "beach", "juice"], answer: 3 },
+          { q: "Đoạn 2 nói về tranh nào?", audio: "g4-final3-listen-2", optPics: ["img/g4-final3-num-a.jpg", "img/g4-final3-num-b.jpg", "img/g4-final3-num-c.jpg", "img/g4-final3-num-d.jpg"], options: ["go to school", "maths", "beach", "juice"], answer: 2 },
+          { q: "Đoạn 3 nói về tranh nào?", audio: "g4-final3-listen-3", optPics: ["img/g4-final3-num-a.jpg", "img/g4-final3-num-b.jpg", "img/g4-final3-num-c.jpg", "img/g4-final3-num-d.jpg"], options: ["go to school", "maths", "beach", "juice"], answer: 1 },
+          { q: "Đoạn 4 nói về tranh nào?", audio: "g4-final3-listen-4", optPics: ["img/g4-final3-num-a.jpg", "img/g4-final3-num-b.jpg", "img/g4-final3-num-c.jpg", "img/g4-final3-num-d.jpg"], options: ["go to school", "maths", "beach", "juice"], answer: 0 },
+        ],
+      },
+      {
+        key: "line", roman: "L2", name: "Listen and draw a line", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần). Bạn này thích môn nào? Chọn tranh đúng A, B, C hoặc D.",
+        items: [
+          { pic: "img/g4-final3-kid-1.jpg", q: "Mai", audio: "g4-final3-listen-5", optPics: ["img/g4-final3-sub-a.jpg", "img/g4-final3-sub-b.jpg", "img/g4-final3-sub-c.jpg", "img/g4-final3-sub-d.jpg"], options: ["Maths", "English", "IT", "PE"], answer: 1 },
+          { pic: "img/g4-final3-kid-2.jpg", q: "Huy", audio: "g4-final3-listen-6", optPics: ["img/g4-final3-sub-a.jpg", "img/g4-final3-sub-b.jpg", "img/g4-final3-sub-c.jpg", "img/g4-final3-sub-d.jpg"], options: ["Maths", "English", "IT", "PE"], answer: 3 },
+          { pic: "img/g4-final3-kid-3.jpg", q: "Phong", audio: "g4-final3-listen-7", optPics: ["img/g4-final3-sub-a.jpg", "img/g4-final3-sub-b.jpg", "img/g4-final3-sub-c.jpg", "img/g4-final3-sub-d.jpg"], options: ["Maths", "English", "IT", "PE"], answer: 2 },
+          { pic: "img/g4-final3-kid-4.jpg", q: "Lan", audio: "g4-final3-listen-8", optPics: ["img/g4-final3-sub-a.jpg", "img/g4-final3-sub-b.jpg", "img/g4-final3-sub-c.jpg", "img/g4-final3-sub-d.jpg"], options: ["Maths", "English", "IT", "PE"], answer: 0 },
+        ],
+      },
+      {
+        key: "complete", roman: "L3", name: "Listen and complete", type: "type",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi gõ MỘT từ còn thiếu.",
+        items: [
+          { q: "When's your birthday? – It's in ___.", audio: "g4-final2-listen-7", accept: ["September"], explain: "It's in September." },
+          { q: "Where's your school? – It's in the ___.", audio: "g4-final2-listen-8", accept: ["mountains"], explain: "It's in the mountains." },
+          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final2-listen-9", accept: ["art"], explain: "Why do you like art? – Because I want to be a painter." },
+          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final2-listen-10", accept: ["campsite"], explain: "Were you at the campsite last weekend? – Yes, I was." },
+        ],
+      },
+      {
+        key: "circle", roman: "R1", name: "Read and circle", type: "mcq",
+        instruction: "Nhìn tranh, đọc câu hỏi và chọn câu trả lời đúng A, B hoặc C.",
+        items: [
+          { pic: "img/g4-final3-read-1.jpg", q: "What do you do on Wednesdays?", options: ["I do housework.", "I study at school.", "I ride a bike."], answer: 2, explain: "Bạn gái đang đạp xe → I ride a bike." },
+          { pic: "img/g4-final3-read-2.jpg", q: "Where's your house?", options: ["It's in the city.", "It's in the village.", "It's in the mountains."], answer: 1, explain: "Tranh là làng quê, đường đất, nhà nhỏ → It's in the village." },
+          { pic: "img/g4-final3-read-3.jpg", q: "What subjects do you have today?", options: ["I have Vietnamese.", "I have maths.", "I have science."], answer: 2, explain: "Bạn đang làm thí nghiệm → science (Khoa học)." },
+          { pic: "img/g4-final3-read-4.jpg", q: "How many playgrounds are there at your school?", options: ["There are one.", "There is one playgrounds.", "There is one."], answer: 2, explain: "Một sân chơi → There is one." },
+        ],
+      },
+      {
+        key: "dialogue", roman: "R2", name: "Read and complete", type: "passage",
+        instruction: "Chọn từ trong khung điền vào mỗi chỗ trống.",
+        title: "Trang and Nam",
+        box: ["today", "Music", "favourite", "Monday"],
+        passage: "Trang: What day is it {1}, Nam?\nNam: It's {2}.\nTrang: What subjects do you have today?\nNam: I have Maths, Science, English and {3}.\nTrang: What's your {4} subject?\nNam: It's Art.",
+        items: [
+          { blank: 1, options: ["today", "Music", "favourite", "Monday"], answer: 0, explain: "What day is it today? – Hôm nay là thứ mấy?" },
+          { blank: 2, options: ["today", "Music", "favourite", "Monday"], answer: 3, explain: "Trả lời thứ trong tuần: It's Monday." },
+          { blank: 3, options: ["today", "Music", "favourite", "Monday"], answer: 1, explain: "Liệt kê các môn học: Maths, Science, English and Music." },
+          { blank: 4, options: ["today", "Music", "favourite", "Monday"], answer: 2, explain: "What's your favourite subject? – Môn học yêu thích của bạn là gì?" },
+        ],
+      },
+      {
+        key: "tf", roman: "R3", name: "Read and tick True or False", type: "passage",
+        instruction: "Đọc đoạn văn, chọn True (đúng) hoặc False (sai). Ví dụ: “Rosy Primary School is his school's name.” → True.",
+        title: "John",
+        passage: "Hi, everyone. I am John. I am from England. I study at Rosy Primary School in Oxford Street. Science is my favourite subject because I can learn about a lot of things around me. I have Science on Tuesdays and Fridays. Today is Wednesday and I have Maths, PE and Music. Tomorrow is Thursday and I have IT, Art and English. After school, I do homework at home.",
+        items: [
+          { q: "His school is in Cambridge Street.", options: ["True", "False"], answer: 1, explain: "Trường ở Oxford Street, không phải Cambridge Street." },
+          { q: "He has Maths, IT and Music on Wednesdays.", options: ["True", "False"], answer: 1, explain: "Thứ Tư John học Maths, PE and Music (không có IT)." },
+          { q: "He has IT, Art and Vietnamese on Thursdays.", options: ["True", "False"], answer: 1, explain: "Thứ Năm John học IT, Art and English (không có Vietnamese)." },
+          { q: "He likes studying Science.", options: ["True", "False"], answer: 0, explain: "Science is my favourite subject." },
+        ],
+      },
+      {
+        key: "question", roman: "W1", name: "Look and write questions for the answers", type: "type",
+        instruction: "Nhìn tranh và câu trả lời, gõ CẢ CÂU HỎI. Ví dụ: When's your sports day? – It's in October.",
+        placeholder: "Gõ cả câu hỏi…",
+        items: [
+          { pic: "img/g4-final3-q-1.jpg", q: "___? – Because I want to be an English teacher.", accept: ["Why do you like English", "Why do you like English subject"], explain: "Hỏi lí do thích môn học: Why do you like English?" },
+          { pic: "img/g4-final3-q-2.jpg", q: "___? – I want some chips.", accept: ["What do you want to eat", "What would you like to eat"], explain: "Hỏi muốn ăn gì: What do you want to eat?" },
+          { pic: "img/g4-final3-q-3.jpg", q: "___? – I was on the beach yesterday.", accept: ["Where were you yesterday"], explain: "Hỏi hôm qua ở đâu: Where were you yesterday?" },
+        ],
+      },
+      {
+        key: "order", roman: "W2", name: "Make sentences", type: "order",
+        instruction: "Chạm vào các từ theo đúng thứ tự để tạo thành câu. Ví dụ: school / Where / your / is → Where is your school?",
+        items: [
+          { given: ["in", "school", "My", "is", "the village"], end: ".", answer: ["My", "school", "is", "in", "the village"] },
+          { given: ["many", "at", "school", "buildings", "How", "your", "there", "are"], end: "?", answer: ["How", "many", "buildings", "are", "there", "at", "your", "school"] },
+          { given: ["you", "were", "Where", "summer", "last"], end: "?", answer: ["Where", "were", "you", "last", "summer"] },
+        ],
+      },
+      {
+        key: "letter", roman: "W3", name: "Write the missing letters", type: "type",
+        instruction: "Nhìn tranh, điền chữ còn thiếu rồi gõ CẢ TỪ cho đủ. Ví dụ: ri_e a hor_e → ride a horse.",
+        placeholder: "Gõ cả từ cho đủ chữ…",
+        items: [
+          { pic: "img/g4-final3-letter-1.jpg", q: "Ma _ a _ si _", accept: ["Malaysia"], explain: "Cờ Malaysia → Ma-l-a-y-si-a: Malaysia." },
+          { pic: "img/g4-final3-letter-2.jpg", q: "ha _ e  brea _ fa _ t", accept: ["have breakfast"], explain: "Bạn đang ăn sáng → have breakfast." },
+        ],
+      },
+    ],
+  },
 };
 
 
@@ -406,16 +505,16 @@ function renderTypeItem(host, item, ctx) {
     ${item.part.passage ? `<div class="book-dialogue"><div style="font-weight:800;text-align:center;margin-bottom:4px;">${escapeHtml(item.part.title || "")}</div>${escapeHtml(item.part.passage)}</div>` : ""}
     ${item.pic ? `<img class="q-pic mt-pic" src="${item.pic}" alt="">` : ""}
     <p class="q-stem">${item.num}. ${escapeHtml(item.q).replace("___", blank)}</p>
-    <input type="text" class="mt-fix-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ còn thiếu…">`;
+    <input type="text" class="mt-fix-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${escapeHtml(item.part.placeholder || "Gõ từ còn thiếu…")}">`;
   bindListen(host, item);
   const input = host.querySelector(".mt-fix-input");
   const blankEl = host.querySelector("#q-blank");
   input.addEventListener("input", () => {
     const typed = input.value.trim();
-    blankEl.textContent = typed || "\u00a0\u00a0\u00a0\u00a0\u00a0";
+    if (blankEl) blankEl.textContent = typed || "\u00a0\u00a0\u00a0\u00a0\u00a0";
     if (!typed) return ctx.ready(null);
     ctx.ready(() => ({
-      question: item.q.replace("___", item.accept[0]),
+      question: item.q.includes("___") ? item.q.replace("___", item.accept[0]) : `${item.q} → ${item.accept[0]}`,
       studentAnswer: typed,
       correctAnswer: item.accept[0],
       correct: item.accept.some(a => norm(a) === norm(typed)),
