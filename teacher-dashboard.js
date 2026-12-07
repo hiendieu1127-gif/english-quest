@@ -25,12 +25,16 @@ function gradeNumFromUnitId(unitId) {
 function unitNumFromId(unitId) {
   const mid = /(?:^|-)midterm(\d+)/.exec(unitId || "");
   if (mid) return 100 + Number(mid[1]); // Đề kiểm tra giữa HK1 — after all units
+  const fin = /(?:^|-)final(\d+)/.exec(unitId || "");
+  if (fin) return 200 + Number(fin[1]); // Đề kiểm tra cuối HK1 — after the midterm tests
   const m = /unit(\d+)/.exec(unitId || "");
   return m ? Number(m[1]) : 99;
 }
 function unitHeadLabel(unitId, number) {
   const mid = /(?:^|-)midterm(\d+)/.exec(unitId || "");
-  return mid ? `Giữa HK1 · Đề ${mid[1]}` : `Unit ${number}`;
+  if (mid) return `Giữa HK1 · Đề ${mid[1]}`;
+  const fin = /(?:^|-)final(\d+)/.exec(unitId || "");
+  return fin ? `Cuối HK1 · Đề ${fin[1]}` : `Unit ${number}`;
 }
 function band(p) { return p >= 80 ? "hi" : p >= 50 ? "mid" : "lo"; }
 
