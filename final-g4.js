@@ -185,7 +185,7 @@ const EXAMS = {
     },
   },
   // Đề 3: "The first term test – English 4" (Lap Le Primary School) + đáp án kèm theo. 32 câu.
-  // Listening Task 3: file riêng g4-final3-listen-9..12 (nội dung giống Đề 2 Question 3).
+  // Listening Task 3: cô Hiền chọn soạn 4 câu MỚI (khác đề gốc, để không trùng Đề 2 Question 3), file g4-final3-listen-9..12.
   3: {
     parts: [
       {
@@ -212,10 +212,10 @@ const EXAMS = {
         key: "complete", roman: "L3", name: "Listen and complete", type: "type",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi gõ MỘT từ còn thiếu.",
         items: [
-          { q: "When's your birthday? – It's in ___.", audio: "g4-final3-listen-9", accept: ["September"], explain: "It's in September." },
-          { q: "Where's your school? – It's in the ___.", audio: "g4-final3-listen-10", accept: ["mountains"], explain: "It's in the mountains." },
-          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final3-listen-11", accept: ["art"], explain: "Why do you like art? – Because I want to be a painter." },
-          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final3-listen-12", accept: ["campsite"], explain: "Were you at the campsite last weekend? – Yes, I was." },
+          { q: "Where's Linda from? – She's from ___.", audio: "g4-final3-listen-9", accept: ["Singapore"], explain: "Where's Linda from? – She's from Singapore." },
+          { q: "What time do you get up? – I get up at ___ o'clock.", audio: "g4-final3-listen-10", accept: ["six", "6"], explain: "What time do you get up? – I get up at six o'clock." },
+          { q: "What do you do on Sundays? – I ___ my grandparents.", audio: "g4-final3-listen-11", accept: ["visit"], explain: "What do you do on Sundays? – I visit my grandparents." },
+          { q: "Where were you last weekend? – I was at the ___.", audio: "g4-final3-listen-12", accept: ["zoo"], explain: "Where were you last weekend? – I was at the zoo." },
         ],
       },
       {
