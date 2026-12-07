@@ -206,10 +206,9 @@ function eqTotalItems() {
   return EXAM.parts.reduce((t, p) => t + p.items.length, 0);
 }
 
-// overwrite = true: em quay lại sửa đáp án trong phần đang làm → lưu đè đáp án cũ
-function eqRecordAndSave(key, question, studentAnswer, correctAnswer, correct, overwrite) {
+function eqRecordAndSave(key, question, studentAnswer, correctAnswer, correct) {
   if (window.EQSectionLock && window.EQSectionLock.isReviewing()) return;
-  if (eqAnswers[key] && !overwrite) return; // phần đã nộp — không sửa lại
+  if (eqAnswers[key]) return; // đã nộp câu này rồi — không sửa lại
   eqAnswers[key] = { question, studentAnswer, correctAnswer, correct };
   if (!window.EQResults || !eqStudent) return;
   const values = Object.values(eqAnswers);
@@ -280,65 +279,42 @@ function optionsHtml(options, oneCol, pics) {
 function pickSound() {
   window.EQSound && window.EQSound.correct();
 }
-function bindPick(host, onPick, ctx) {
-  const opts = host.querySelectorAll(".mcq-option");
-  opts.forEach(b => b.addEventListener("click", () => {
+function bindPick(host, onPick) {
+  host.querySelectorAll(".mcq-option").forEach(b => b.addEventListener("click", () => {
     pickSound();
-    opts.forEach(x => x.classList.toggle("mt-picked", x === b));
-    ctx && ctx.draft(Number(b.dataset.idx));
+    host.querySelectorAll(".mcq-option").forEach(x => x.classList.toggle("mt-picked", x === b));
     onPick(Number(b.dataset.idx));
   }));
-  // quay lại câu đã làm → hiện lại đáp án em đã chọn
-  if (ctx && typeof ctx.prev === "number" && opts[ctx.prev]) {
-    opts.forEach((x, idx) => x.classList.toggle("mt-picked", idx === ctx.prev));
-    onPick(ctx.prev);
-  }
 }
 
 // ============================================================
 // Runner: one pass, each question answered once, "Câu tiếp theo →" commits the answer
 // ============================================================
-// Trong một phần: em được bấm "← Câu trước" để quay lại sửa đáp án.
-// Bấm "Câu tiếp theo →" = lưu đáp án đang chọn (lưu đè nếu sửa) rồi sang câu sau.
-// Bấm "Nộp phần này ✓" = chốt cả phần, không sửa được nữa.
 function runPart(host, part, onComplete) {
   const items = part.items;
-  const drafts = {}; // câu số i -> lựa chọn em đang chọn (để hiện lại khi quay lại)
   let i = 0;
-  function go(to) {
-    i = to;
-    show();
-    host.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
   function show() {
-    const idx = i;
-    const item = items[idx];
+    const item = items[i];
     let getRec = null;
-    const last = idx === items.length - 1;
+    const last = i === items.length - 1;
     host.innerHTML = "";
     const body = document.createElement("div");
     host.appendChild(body);
     const nav = document.createElement("div");
-    nav.className = "mt-nav";
-    nav.innerHTML = `
-      ${idx > 0 ? `<button type="button" class="btn btn-secondary btn-sm mt-prev-btn">← Câu trước</button>` : ""}
-      <button type="button" class="btn btn-primary btn-sm mt-next-btn" disabled>${last ? "Nộp phần này ✓" : "Câu tiếp theo →"}</button>
-      <p class="mt-nav-hint">${last ? "Bấm “Nộp phần này” là chốt cả phần, không sửa được nữa. Muốn xem lại thì bấm “← Câu trước”." : "Em có thể bấm “← Câu trước” để quay lại sửa đáp án."}</p>`;
+    nav.style.marginTop = "16px";
+    nav.innerHTML = `<button type="button" class="btn btn-primary btn-sm" disabled>${last ? "Nộp phần này ✓" : "Câu tiếp theo →"}</button>`;
     host.appendChild(nav);
-    const nextBtn = nav.querySelector(".mt-next-btn");
+    const nextBtn = nav.querySelector("button");
     RENDERERS[part.type](body, item, {
-      top: renderDots(idx, items.length),
-      prev: drafts[idx],
-      draft(v) { drafts[idx] = v; },
+      top: renderDots(i, items.length),
       ready(fn) { getRec = fn; nextBtn.disabled = !fn; },
     });
-    const prevBtn = nav.querySelector(".mt-prev-btn");
-    prevBtn && prevBtn.addEventListener("click", () => go(idx - 1));
     nextBtn.addEventListener("click", () => {
       if (!getRec) return;
       const rec = getRec();
-      eqRecordAndSave(item.id, rec.question, rec.studentAnswer, rec.correctAnswer, rec.correct, true);
-      if (idx + 1 < items.length) go(idx + 1);
+      eqRecordAndSave(item.id, rec.question, rec.studentAnswer, rec.correctAnswer, rec.correct);
+      i++;
+      if (i < items.length) { show(); host.scrollIntoView({ behavior: "smooth", block: "start" }); }
       else onComplete();
     });
   }
@@ -415,7 +391,7 @@ function renderMcqItem(host, item, ctx) {
     studentAnswer: `${LETTERS[chosen]}. ${item.options[chosen]}`,
     correctAnswer: `${LETTERS[item.answer]}. ${right}`,
     correct: chosen === item.answer,
-  })), ctx);
+  })));
 }
 
 // ============================================================
@@ -436,7 +412,6 @@ function renderTypeItem(host, item, ctx) {
   const blankEl = host.querySelector("#q-blank");
   input.addEventListener("input", () => {
     const typed = input.value.trim();
-    ctx.draft(input.value);
     blankEl.textContent = typed || "\u00a0\u00a0\u00a0\u00a0\u00a0";
     if (!typed) return ctx.ready(null);
     ctx.ready(() => ({
@@ -446,7 +421,6 @@ function renderTypeItem(host, item, ctx) {
       correct: item.accept.some(a => norm(a) === norm(typed)),
     }));
   });
-  if (typeof ctx.prev === "string" && ctx.prev) { input.value = ctx.prev; input.dispatchEvent(new Event("input")); }
 }
 
 // ============================================================
@@ -462,7 +436,7 @@ function renderOddItem(host, item, ctx) {
     studentAnswer: `${LETTERS[chosen]}. ${plain(item.options[chosen])}`,
     correctAnswer: `${LETTERS[item.answer]}. ${plain(item.options[item.answer])}`,
     correct: chosen === item.answer,
-  })), ctx);
+  })));
 }
 
 // ============================================================
@@ -478,7 +452,7 @@ function renderMatchItem(host, item, ctx) {
     studentAnswer: `${LETTERS[chosen]}. ${item.options[chosen]}`,
     correctAnswer: `${LETTERS[item.answer]}. ${item.options[item.answer]}`,
     correct: chosen === item.answer,
-  })), ctx);
+  })));
 }
 
 // ============================================================
@@ -515,7 +489,7 @@ function renderPassageItem(host, item, ctx) {
         correct: chosen === item.answer,
       };
     });
-  }, ctx);
+  });
 }
 
 // ============================================================
@@ -576,7 +550,6 @@ function renderOrderItem(host, item, ctx) {
   const pool = host.querySelector("#order-pool");
   let placed = [];
   function update() {
-    ctx.draft(placed.map(p => p.origIdx));
     if (placed.length < item.given.length) return ctx.ready(null);
     const built = placed.map(c => c.en).join(" ") + item.end;
     const right = placed.map(c => c.en).join(" ") === item.answer.join(" ");
@@ -593,10 +566,6 @@ function renderOrderItem(host, item, ctx) {
       renderStrip();
     }));
     update();
-  }
-  if (Array.isArray(ctx.prev)) { // quay lại câu đã làm → xếp lại các từ em đã xếp
-    placed = ctx.prev.map(origIdx => ({ origIdx, en: item.given[origIdx] }));
-    placed.forEach(p => { const el = pool.querySelector(`.sentence-chunk[data-orig="${p.origIdx}"]`); el && el.classList.add("used"); });
   }
   renderStrip();
   pool.querySelectorAll(".sentence-chunk").forEach(el => el.addEventListener("click", () => {
