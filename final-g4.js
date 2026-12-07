@@ -185,7 +185,7 @@ const EXAMS = {
     },
   },
   // Đề 3: "The first term test – English 4" (Lap Le Primary School) + đáp án kèm theo. 32 câu.
-  // Listening Task 3 giống hệt Đề 2 Question 3 → dùng lại file nghe g4-final2-listen-7..10.
+  // Listening Task 3: cô Hiền chọn soạn 4 câu MỚI (khác đề gốc, để không trùng Đề 2 Question 3), file g4-final3-listen-9..12.
   3: {
     parts: [
       {
@@ -212,10 +212,10 @@ const EXAMS = {
         key: "complete", roman: "L3", name: "Listen and complete", type: "type",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi gõ MỘT từ còn thiếu.",
         items: [
-          { q: "When's your birthday? – It's in ___.", audio: "g4-final2-listen-7", accept: ["September"], explain: "It's in September." },
-          { q: "Where's your school? – It's in the ___.", audio: "g4-final2-listen-8", accept: ["mountains"], explain: "It's in the mountains." },
-          { q: "Why do you like ___? – Because I want to be a painter.", audio: "g4-final2-listen-9", accept: ["art"], explain: "Why do you like art? – Because I want to be a painter." },
-          { q: "Were you at the ___ last weekend? – Yes, I was.", audio: "g4-final2-listen-10", accept: ["campsite"], explain: "Were you at the campsite last weekend? – Yes, I was." },
+          { q: "Where's Linda from? – She's from ___.", audio: "g4-final3-listen-9", accept: ["Singapore"], explain: "Where's Linda from? – She's from Singapore." },
+          { q: "What time do you get up? – I get up at ___ o'clock.", audio: "g4-final3-listen-10", accept: ["six", "6"], explain: "What time do you get up? – I get up at six o'clock." },
+          { q: "What do you do on Sundays? – I ___ my grandparents.", audio: "g4-final3-listen-11", accept: ["visit"], explain: "What do you do on Sundays? – I visit my grandparents." },
+          { q: "Where were you last weekend? – I was at the ___.", audio: "g4-final3-listen-12", accept: ["zoo"], explain: "Where were you last weekend? – I was at the zoo." },
         ],
       },
       {
@@ -282,6 +282,103 @@ const EXAMS = {
         ],
       },
     ],
+  },
+  // Đề 4: "Kiểm tra định kì cuối học kì I – Tiếng Anh 4" (Trường Tiểu học Ngũ Đoan) + đáp án kèm theo. 29 câu tính điểm.
+  // Câu IX (Answer the questions) là câu tự trả lời → để ở phần tự viết, không tính điểm.
+  4: {
+    parts: [
+      {
+        key: "circle", roman: "I", name: "Listen and circle", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn A, B hoặc C.",
+        items: [
+          { q: "Where's he from? – He's from ___.", audio: "g4-final4-listen-1", options: ["Thailand", "Malaysia", "Japan"], answer: 1 },
+          { q: "When's your birthday? – It's in ___.", audio: "g4-final4-listen-2", options: ["February", "January", "October"], answer: 0 },
+        ],
+      },
+      {
+        key: "number", roman: "II", name: "Listen and number", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi đoạn nghe được 2 lần), rồi chọn tranh đúng A, B, C hoặc D.",
+        items: [
+          { q: "Đoạn 1 nói về tranh nào?", audio: "g4-final4-listen-3", optPics: ["img/g4-final4-num-a.jpg", "img/g4-final4-num-b.jpg", "img/g4-final4-num-c.jpg", "img/g4-final4-num-d.jpg"], options: ["jam and juice", "art and music", "May", "9:15 pm"], answer: 3 },
+          { q: "Đoạn 2 nói về tranh nào?", audio: "g4-final4-listen-4", optPics: ["img/g4-final4-num-a.jpg", "img/g4-final4-num-b.jpg", "img/g4-final4-num-c.jpg", "img/g4-final4-num-d.jpg"], options: ["jam and juice", "art and music", "May", "9:15 pm"], answer: 0 },
+          { q: "Đoạn 3 nói về tranh nào?", audio: "g4-final4-listen-5", optPics: ["img/g4-final4-num-a.jpg", "img/g4-final4-num-b.jpg", "img/g4-final4-num-c.jpg", "img/g4-final4-num-d.jpg"], options: ["jam and juice", "art and music", "May", "9:15 pm"], answer: 1 },
+          { q: "Đoạn 4 nói về tranh nào?", audio: "g4-final4-listen-6", optPics: ["img/g4-final4-num-a.jpg", "img/g4-final4-num-b.jpg", "img/g4-final4-num-c.jpg", "img/g4-final4-num-d.jpg"], options: ["jam and juice", "art and music", "May", "9:15 pm"], answer: 2 },
+        ],
+      },
+      {
+        key: "tc", roman: "III", name: "Listen and tick (✓) or cross (✗)", type: "mcq",
+        instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần). Tranh ĐÚNG với bài nghe → chọn ✓, SAI → chọn ✗.",
+        items: [
+          { pic: "img/g4-final4-tc-1.jpg", q: "Tranh này đúng hay sai?", audio: "g4-final4-listen-7", options: ["✓ Đúng", "✗ Sai"], answer: 1 },
+          { pic: "img/g4-final4-tc-2.jpg", q: "Tranh này đúng hay sai?", audio: "g4-final4-listen-8", options: ["✓ Đúng", "✗ Sai"], answer: 0 },
+          { pic: "img/g4-final4-tc-3.jpg", q: "Tranh này đúng hay sai?", audio: "g4-final4-listen-9", options: ["✓ Đúng", "✗ Sai"], answer: 1 },
+          { pic: "img/g4-final4-tc-4.jpg", q: "Tranh này đúng hay sai?", audio: "g4-final4-listen-10", options: ["✓ Đúng", "✗ Sai"], answer: 0 },
+        ],
+      },
+      {
+        key: "fill", roman: "IV", name: "Read and complete", type: "passage",
+        instruction: "Chọn từ trong khung điền vào mỗi chỗ trống.",
+        title: "Minh",
+        box: ["have", "Fridays", "maths", "on"],
+        passage: "My name is Minh. I go to school from Mondays to {1}. I have Vietnamese and {2} every school day. I {3} English on Mondays, Thursdays and Fridays. I have science on Wednesdays and Thursdays. I have music {4} Tuesdays. I like music very much.",
+        items: [
+          { blank: 1, options: ["have", "Fridays", "maths", "on"], answer: 1, explain: "from Mondays to Fridays: từ thứ Hai đến thứ Sáu." },
+          { blank: 2, options: ["have", "Fridays", "maths", "on"], answer: 2, explain: "Vietnamese and maths: tiếng Việt và Toán (hai môn học)." },
+          { blank: 3, options: ["have", "Fridays", "maths", "on"], answer: 0, explain: "I have English…: em có môn tiếng Anh vào…" },
+          { blank: 4, options: ["have", "Fridays", "maths", "on"], answer: 3, explain: "on + thứ trong tuần → on Tuesdays." },
+        ],
+      },
+      {
+        key: "match", roman: "V", name: "Read and match", type: "match",
+        instruction: "Đọc câu hỏi và chọn câu trả lời phù hợp.",
+        answersList: ["Because I want to be a painter.", "No, I wasn't.", "There is one.", "Yes, it is."],
+        items: [
+          { q: "How many computer rooms are there at your school?", answer: 2, explain: "How many…? – There is one." },
+          { q: "Were you at the zoo last weekend?", answer: 1, explain: "Were you…? – No, I wasn't." },
+          { q: "Why do you like art?", answer: 0, explain: "Why…? – Because I want to be a painter." },
+          { q: "Is your sports day in June?", answer: 3, explain: "Is your sports day…? – Yes, it is." },
+        ],
+      },
+      {
+        key: "tf", roman: "VI", name: "Read and write T (True) or F (False)", type: "passage",
+        instruction: "Đọc đoạn văn, chọn True (đúng) hoặc False (sai).",
+        title: "Our sports day",
+        passage: "Our sports day is in November. It is in the school playground. There are many pupils and teachers. We play different sports and games. The boys play badminton. The girls play football. The teachers play basketball. It is a lot of fun!",
+        items: [
+          { q: "The sports day is in November.", options: ["True", "False"], answer: 0, explain: "Our sports day is in November." },
+          { q: "The sports day is in the school gym.", options: ["True", "False"], answer: 1, explain: "Ngày hội thể thao ở sân trường (school playground), không phải phòng thể dục (gym)." },
+          { q: "The boys play badminton.", options: ["True", "False"], answer: 0, explain: "The boys play badminton." },
+          { q: "The girls play basketball.", options: ["True", "False"], answer: 1, explain: "Các bạn nữ chơi football; basketball là các thầy cô chơi." },
+        ],
+      },
+      {
+        key: "write", roman: "VII", name: "Look and write", type: "type",
+        instruction: "Nhìn tranh, điền chữ còn thiếu rồi gõ CẢ TỪ cho đủ.",
+        placeholder: "Gõ cả từ cho đủ chữ…",
+        items: [
+          { pic: "img/g4-final4-write-1.jpg", q: "Ma _ _ _ _ _ _", accept: ["Malaysia"], explain: "Cờ Malaysia → Malaysia." },
+          { pic: "img/g4-final4-write-2.jpg", q: "c _ _ _", accept: ["city"], explain: "Trường giữa nhiều nhà cao tầng → city (thành phố)." },
+          { pic: "img/g4-final4-write-3.jpg", q: "c _ _ _ _", accept: ["chips"], explain: "Đĩa khoai tây chiên → chips." },
+        ],
+      },
+      {
+        key: "order", roman: "VIII", name: "Order the words to make sentences", type: "order",
+        instruction: "Chạm vào các từ theo đúng thứ tự để tạo thành câu.",
+        items: [
+          { given: ["to", "What", "do", "want", "you", "eat"], end: "?", answer: ["What", "do", "you", "want", "to", "eat"] },
+          { given: ["The sports day", "in", "is", "November"], end: ".", answer: ["The sports day", "is", "in", "November"] },
+          { given: ["were", "Where", "last summer", "you"], end: "?", answer: ["Where", "were", "you", "last summer"] },
+          { given: ["six", "I", "get up", "at", "o'clock"], end: ".", answer: ["I", "get up", "at", "six", "o'clock"] },
+        ],
+      },
+    ],
+    writing: {
+      label: "IX",
+      title: "Answer the questions.",
+      intro: "Trả lời các câu hỏi sau về em:",
+      questions: ["Can you roller skate?", "When's your birthday?", "What's your favourite subject?"],
+      sample: "1. Yes, I can. / No, I can't.\n2. It's in May. (tháng sinh của em)\n3. It's English. / My favourite subject is English.",
+    },
   },
 };
 
