@@ -388,18 +388,18 @@ const EXAMS = {
         key: "tick", roman: "T1", name: "Listen and tick", type: "mcq",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn tranh đúng A, B hoặc C.",
         items: [
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final5-listen-1", optPics: ["img/g4-final5-tick-1a.jpg", "img/g4-final5-tick-1b.jpg", "img/g4-final5-tick-1c.jpg"], options: ["mountains", "beach", "campsite"], answer: 2, explain: "Where were you last weekend, Mai? – I was at the campsite." },
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final5-listen-2", optPics: ["img/g4-final5-tick-2a.jpg", "img/g4-final5-tick-2b.jpg", "img/g4-final5-tick-2c.jpg"], options: ["Wednesday", "Monday", "Tuesday"], answer: 1, explain: "When do you have Art? – I have it on Mondays. (Thứ Hai)" },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final5-listen-1", optPics: ["img/g4-final5-tick-1a.jpg", "img/g4-final5-tick-1b.jpg", "img/g4-final5-tick-1c.jpg"], options: ["mountains", "beach", "campsite"], answer: 2, explain: "Mai, were you in the mountains last weekend? – No, I wasn't. – Were you on the beach? – No, I wasn't. I was at the campsite." },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final5-listen-2", optPics: ["img/g4-final5-tick-2a.jpg", "img/g4-final5-tick-2b.jpg", "img/g4-final5-tick-2c.jpg"], options: ["Wednesday", "Monday", "Tuesday"], answer: 1, explain: "Do you have Art on Wednesdays, Nam? – No, I don't. I have Music on Wednesdays. I have Art on Mondays. (Thứ Hai)" },
         ],
       },
       {
         key: "number", roman: "T2", name: "Listen and number", type: "mcq",
         instruction: "Bấm 🔊 để nghe (mỗi đoạn nghe được 2 lần), rồi chọn tranh đúng A, B, C hoặc D.",
         items: [
-          { q: "Đoạn 1 nói về tranh nào?", audio: "g4-final5-listen-3", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 1, explain: "When's your birthday? – It's in January." },
-          { q: "Đoạn 2 nói về tranh nào?", audio: "g4-final5-listen-4", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 3, explain: "Where's she from? – She's from America." },
-          { q: "Đoạn 3 nói về tranh nào?", audio: "g4-final5-listen-5", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 0, explain: "What time is it? – It's four thirty." },
-          { q: "Đoạn 4 nói về tranh nào?", audio: "g4-final5-listen-6", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 2, explain: "Can you run fast? – Yes, I can." },
+          { q: "Đoạn 1 nói về tranh nào?", audio: "g4-final5-listen-3", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 1, explain: "Is your birthday in June? – No, it isn't. It's in January." },
+          { q: "Đoạn 2 nói về tranh nào?", audio: "g4-final5-listen-4", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 3, explain: "Is she from Britain? – No, she isn't. She's from America." },
+          { q: "Đoạn 3 nói về tranh nào?", audio: "g4-final5-listen-5", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 0, explain: "Is it four o'clock? – No, it isn't. It's four thirty." },
+          { q: "Đoạn 4 nói về tranh nào?", audio: "g4-final5-listen-6", optPics: ["img/g4-final5-num-a.jpg", "img/g4-final5-num-b.jpg", "img/g4-final5-num-c.jpg", "img/g4-final5-num-d.jpg"], options: ["four thirty", "January", "run", "America"], answer: 2, explain: "Can you swim? – No, I can't. But I can run very fast." },
         ],
       },
       {
@@ -474,20 +474,20 @@ const EXAMS = {
         key: "tick", roman: "T1", name: "Listen and tick the correct picture", type: "mcq",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn tranh đúng A, B hoặc C.",
         items: [
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-1", optPics: ["img/g4-final6-tick-1a.jpg", "img/g4-final6-tick-1b.jpg", "img/g4-final6-tick-1c.jpg"], options: ["city", "mountains", "village"], answer: 1, explain: "Where's your school, Linda? – It's in the mountains." },
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-2", optPics: ["img/g4-final6-tick-2a.jpg", "img/g4-final6-tick-2b.jpg", "img/g4-final6-tick-2c.jpg"], options: ["swim", "cook", "read"], answer: 0, explain: "Can you swim, Bill? – Yes, I can." },
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-3", optPics: ["img/g4-final6-tick-3a.jpg", "img/g4-final6-tick-3b.jpg", "img/g4-final6-tick-3c.jpg"], options: ["IT", "Science", "Art"], answer: 2, explain: "What's your favourite subject? – It's Art." },
-          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-4", optPics: ["img/g4-final6-tick-4a.jpg", "img/g4-final6-tick-4b.jpg", "img/g4-final6-tick-4c.jpg"], options: ["Monday", "Wednesday", "Friday"], answer: 1, explain: "What day is it today? – It's Wednesday. (Thứ Tư)" },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-1", optPics: ["img/g4-final6-tick-1a.jpg", "img/g4-final6-tick-1b.jpg", "img/g4-final6-tick-1c.jpg"], options: ["city", "mountains", "village"], answer: 1, explain: "Is your school in the city, Linda? – No, it isn't. It's in the mountains." },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-2", optPics: ["img/g4-final6-tick-2a.jpg", "img/g4-final6-tick-2b.jpg", "img/g4-final6-tick-2c.jpg"], options: ["swim", "cook", "read"], answer: 0, explain: "Can you cook, Bill? – No, I can't. But I can swim." },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-3", optPics: ["img/g4-final6-tick-3a.jpg", "img/g4-final6-tick-3b.jpg", "img/g4-final6-tick-3c.jpg"], options: ["IT", "Science", "Art"], answer: 2, explain: "Is your favourite subject Science? – No, it isn't. I like IT, but my favourite subject is Art." },
+          { q: "Nghe và chọn tranh đúng.", audio: "g4-final6-listen-4", optPics: ["img/g4-final6-tick-4a.jpg", "img/g4-final6-tick-4b.jpg", "img/g4-final6-tick-4c.jpg"], options: ["Monday", "Wednesday", "Friday"], answer: 1, explain: "Is it Monday today? – No, it isn't. It's Wednesday. (Thứ Tư)" },
         ],
       },
       {
         key: "tfl", roman: "T2", name: "Listen and tick True (T) or False (F)", type: "mcq",
         instruction: "Bấm 🔊 để nghe (mỗi câu nghe được 2 lần), rồi chọn True (đúng) hoặc False (sai). Ví dụ: “Today is Monday.” → False.",
         items: [
-          { q: "Nam has Maths, English and Music.", audio: "g4-final6-listen-5", options: ["True", "False"], answer: 0, explain: "Today is Tuesday. Nam has Maths, English and Music." },
-          { q: "English is his favourite subject.", audio: "g4-final6-listen-6", options: ["True", "False"], answer: 1, explain: "What's your favourite subject, Nam? – It's Maths." },
-          { q: "He wants to be a maths teacher.", audio: "g4-final6-listen-7", options: ["True", "False"], answer: 0, explain: "Why do you like Maths? – Because I want to be a maths teacher." },
-          { q: "He has maths from Monday to Friday.", audio: "g4-final6-listen-8", options: ["True", "False"], answer: 1, explain: "When do you have Maths? – I have it on Mondays, Wednesdays and Fridays." },
+          { q: "Nam has Maths, English and Music.", audio: "g4-final6-listen-5", options: ["True", "False"], answer: 0, explain: "Do you have Art today, Nam? – No, I don't. I have Maths, English and Music." },
+          { q: "English is his favourite subject.", audio: "g4-final6-listen-6", options: ["True", "False"], answer: 1, explain: "Is English your favourite subject, Nam? – No, it isn't. I like English, but my favourite subject is Maths." },
+          { q: "He wants to be a maths teacher.", audio: "g4-final6-listen-7", options: ["True", "False"], answer: 0, explain: "Do you want to be an English teacher? – No, I don't. I want to be a maths teacher." },
+          { q: "He has maths from Monday to Friday.", audio: "g4-final6-listen-8", options: ["True", "False"], answer: 1, explain: "Do you have Maths every day, Nam? – No, I don't. I have it on Mondays, Wednesdays and Fridays." },
         ],
       },
       {
