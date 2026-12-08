@@ -36,6 +36,12 @@ function unitHeadLabel(unitId, number) {
   const fin = /(?:^|-)final(\d+)/.exec(unitId || "");
   return fin ? `Cuối HK1 · Đề ${fin[1]}` : `Unit ${number}`;
 }
+// Đề kiểm tra (giữa HK1 / cuối HK1): hiện điểm thang 10 giống điểm học sinh thấy khi nộp bài
+function isTest(unitId) { return /(?:^|-)(?:midterm|final)\d+/.test(unitId || ""); }
+function testScore(r) {
+  const s = r.total > 0 ? (r.correct / r.total) * 10 : 0;
+  return String(Math.round(s * 100) / 100).replace(".", ",");
+}
 function band(p) { return p >= 80 ? "hi" : p >= 50 ? "mid" : "lo"; }
 
 function whenResultsReady(cb) {
@@ -208,7 +214,7 @@ whenResultsReady(async () => {
     const tip = `${r.correct} đúng · ${(Array.isArray(r.answers) ? r.answers.length : r.total) - r.correct} sai`;
     // Retry rounds (L2, L3…) are shown as a separate small score under the first-attempt (L1) score
     const fix = r.retryTotal ? `<span class="td-fix" title="Các vòng làm lại (L2, L3…): ${r.retryCorrect} đúng / ${r.retryTotal} lượt">Sửa ${r.retryCorrect}/${r.retryTotal}</span>` : "";
-    return `<td class="${cls}"><span class="td-cell ${band(r.percent || 0)}" data-student="${escapeHtml(sk)}" data-key="${escapeHtml(key)}" title="${tip}">${r.percent}%</span>${fix}</td>`;
+    return `<td class="${cls}"><span class="td-cell ${band(r.percent || 0)}" data-student="${escapeHtml(sk)}" data-key="${escapeHtml(key)}" title="${tip}">${isTest(r.unitId) ? `${testScore(r)}đ` : `${r.percent}%`}</span>${fix}</td>`;
   }
 
   // One unit + section removed from the detail window: the student does that part again from scratch.
@@ -309,7 +315,7 @@ function openDetail(studentKey, key, students, onDeleted) {
   content.innerHTML = `
     <h3>${escapeHtml(student.name)}</h3>
     <div class="td-modal-meta">Khối ${gradeNumFromUnitId(r.unitId)} · ${escapeHtml(r.unitLabel || r.unitId)} · ${sectionLabel}<br>
-      Lần đầu (L1): <b>${r.percent}%</b> · <span class="a-right">${r.correct} câu đúng</span>${answers.length ? ` · <span class="a-wrong">${wrong} câu sai</span>` : ""}${answers.length && answers.length < r.total ? ` · <b>${r.total - answers.length} câu chưa làm</b> (em chưa làm hết bài)` : ""} <span style="opacity:.7">(tổng ${r.total} câu)</span></div>
+      ${isTest(r.unitId) ? `Điểm: <b>${testScore(r)}/10</b> (${r.percent}%)` : `Lần đầu (L1): <b>${r.percent}%</b>`} · <span class="a-right">${r.correct} câu đúng</span>${answers.length ? ` · <span class="a-wrong">${wrong} câu sai</span>` : ""}${answers.length && answers.length < r.total ? ` · <b>${r.total - answers.length} câu chưa làm</b> (em chưa làm hết bài)` : ""} <span style="opacity:.7">(tổng ${r.total} câu)</span></div>
     <div class="td-modal-del">
       <button type="button" class="td-del-btn" id="td-del-one">🗑 Xoá bài này để em làm lại</button>
       <span>Chỉ xoá ${escapeHtml(r.unitLabel || r.unitId)} · ${sectionLabel} của em này. Em vào lại sẽ làm từ đầu, điểm mới được tính lại.</span>
