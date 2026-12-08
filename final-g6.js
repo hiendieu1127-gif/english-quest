@@ -188,7 +188,7 @@ function optionsHtml(options, oneCol, pics) {
     ${pics.map((src, idx) => `<button type="button" class="mcq-option mt-pic-option" data-idx="${idx}"><span class="mcq-letter">${LETTERS[idx]}</span><img src="${src}" alt="${escapeHtml(options[idx] || "")}"></button>`).join("")}
   </div>`;
   return `<div class="${oneCol ? "q-options" : "mcq-options"}" style="margin-top:12px;">
-    ${options.map((o, idx) => `<button type="button" class="mcq-option" data-idx="${idx}"><span class="mcq-letter">${LETTERS[idx]}</span>${underlined(o)}</button>`).join("")}
+    ${options.map((o, idx) => `<button type="button" class="mcq-option" data-idx="${idx}"><span class="mcq-letter">${LETTERS[idx]}</span><span>${underlined(o)}</span></button>`).join("")}
   </div>`;
 }
 // Tap an option = chọn (đổi được cho tới khi bấm "Câu tiếp theo"); no right/wrong shown during the test
